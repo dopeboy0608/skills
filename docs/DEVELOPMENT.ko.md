@@ -16,7 +16,7 @@
 ```bash
 rm -rf _sandbox-pack/.claude/skills
 mkdir -p _sandbox-pack/.claude/skills
-cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy _sandbox-pack/.claude/skills/
+cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy skills/feature-analysis _sandbox-pack/.claude/skills/
 # 처음 한 번만: 아래 사용법을 _sandbox-pack/README.txt로 적어 두면 편합니다
 ```
 

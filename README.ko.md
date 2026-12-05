@@ -143,7 +143,7 @@ npx skills@latest remove --global code-organizer
 
 참고:
 - `issue-start`는 이슈의 제목, 본문, 라벨을 읽습니다. Figma, Confluence 같은 외부 링크를 스스로 열지는 않습니다. 고려할 요건은 이슈 본문에 적거나, 디자인·명세 링크를 읽는 큰 작업 스킬에 넘기세요.
-- "xx번 이슈 요건 분석해줘" 같은 요청은 `issue-start`의 기능이 아닙니다. 이슈를 분류하고 A/B 선택을 묻습니다. 요건 분석이 목적이면 큰 작업 스킬(예: `/feature-strategy`)을 실행하세요.
+- "xx번 이슈 요건 분석해줘" 같은 요청은 `issue-start`의 기능이 아닙니다. 이슈를 분류하고 A/B 선택을 묻습니다. 요건 분석이 목적이면 큰 작업 스킬(예: `/feature-strategy`)을 실행하세요. 기획 리뷰 전에 정책 문서·디자인 간 충돌과 기존 코드 정책을 미리 확인하려면 `/feature-analysis`를 먼저 실행하세요.
 
 **생성 결과 예시** (프론트엔드, `feature-strategy`, GitHub 이슈, 한국어):
 

@@ -10,11 +10,11 @@ Each tool is a separate yes/no. Show the exact install command, the config file 
 
 | Purpose | Recommended | Alternative | Install | Scripts added to `package.json` |
 |---|---|---|---|---|
-| Formatter + linter | Biome (one tool, one config) | ESLint + Prettier (pick if the user already uses them) | `<pm> add -D -E @biomejs/biome`, then `biome init` | `"lint": "biome check ."`, `"format": "biome format --write ."` |
+| Formatter + linter | Biome (one tool, one config) | ESLint + Prettier (pick if the user already uses them) | `<pm> add -D -E @biomejs/biome`, then `<pm> exec biome init` | `"lint": "biome check ."`, `"format": "biome format --write ."` |
 | Test runner | Vitest + Testing Library + jsdom | Jest | `<pm> add -D vitest jsdom @testing-library/react @testing-library/jest-dom @testing-library/user-event` | `"test": "vitest run"`, `"test:watch": "vitest"` |
 | API mocking | MSW, only when the scope includes calls to an external API | none | `<pm> add -D msw` | none |
 | Type check | the TypeScript already installed | none | none | `"typecheck": "tsc --noEmit"` (only if `tsconfig.json` exists) |
-| Pre-commit hook (optional, ask separately) | husky + lint-staged | none | `<pm> add -D husky lint-staged`, then `husky init` | `"prepare": "husky"`; lint-staged config runs the linter on staged files |
+| Pre-commit hook (optional, ask separately) | husky + lint-staged | none | `<pm> add -D husky lint-staged`, then `<pm> exec husky init` | `"prepare": "husky"`; lint-staged config runs the linter on staged files |
 
 Test config: add the minimal config file the runner needs (for example `environment: "jsdom"` and a setup file importing `@testing-library/jest-dom`), and one trivial passing test only if the user agrees, so `test` does not fail on "no tests found". Do not write feature tests here.
 

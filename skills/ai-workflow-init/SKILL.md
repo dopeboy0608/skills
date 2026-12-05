@@ -36,7 +36,7 @@ Slots are written `{{NAME}}`. Every slot must be replaced; no `{{` may remain in
 ### 1. Pre-check (no writes)
 1. Look at the current directory: is it empty? Is it a git repository? Note which of these exist: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `.claude/skills/issue-start/SKILL.md`, `.gitignore`, `README.md`, `package.json` and similar manifests.
 2. **Existing files are never overwritten.** Mark each existing target as `skip`. An existing `README.md` is not a target; read it only to prefill interview answers.
-3. **Re-run**: if `CLAUDE.md` contains the `ai-workflow:` marker, the project is already initialized. Read the strategy/tracker/stack/lang from the marker, do not repeat the interview, and only offer to create targets that are still missing (for example a deleted `issue-start`). Then jump to step 4.
+3. **Re-run**: if `CLAUDE.md` contains the `ai-workflow:` marker, the project is already initialized. Read the strategy/tracker/stack/lang from the marker, do not repeat the interview, and only offer to create targets that are still missing (for example a deleted `issue-start`). Then go to step 3 for those targets only (preview, approval, write), and on to step 4.
 4. If `CLAUDE.md` exists without the marker, do not touch it; tell the user and offer to generate only the other missing files, or stop.
 
 ### 2. Interview
@@ -84,7 +84,7 @@ One question at a time, each with your recommended answer; skip anything already
 3. **Ask for approval.** If the user declines, write nothing and stop; offer to change answers.
 4. After approval, write: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `docs/history/.gitkeep`, `.claude/skills/issue-start/SKILL.md`, then append missing `.gitignore` lines. Use the Write tool only for files marked `create`.
 5. The strategy skill name appears in exactly one place in `CLAUDE.md` and one place in `issue-start`. Strategy-specific locations and rules (feature document directory, sub-issues, branch/commit/PR rules) appear only in the block inserted from the selected strategy fragment. Read only that fragment: nothing about a strategy that was not selected may appear in any generated file. For `none`, apply the edits listed in `strategies/none.md` and use the "no strategy" variant of `issue-start`.
-6. **Marker**: the first line under the title of `CLAUDE.md` is `<!-- ai-workflow: version=1.5.0 strategy=<feature-strategy|speckit|custom:<skill-name>|none> tracker=<github|none|custom:<name>> stack=<frontend|backend|fullstack> lang=<en|ko|code> -->`, so that later steps and `ai-workflow-setup` know the choices and which skill version generated the documents. Also keep `version=1.5.0` current when this skill changes.
+6. **Marker**: the first line under the title of `CLAUDE.md` is `<!-- ai-workflow: version=1.5.1 strategy=<feature-strategy|speckit|custom:<skill-name>|none> tracker=<github|none|custom:<name>> stack=<frontend|backend|fullstack> lang=<en|ko|code> -->`, so that later steps and `ai-workflow-setup` know the choices and which skill version generated the documents. Also keep `version=1.5.1` current when this skill changes.
 
 ### 4. Summary and next step
 Report what was created and skipped (short list), then tell the user:

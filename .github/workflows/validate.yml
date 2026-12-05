@@ -56,6 +56,25 @@ jobs:
                   vs = set(re.findall(r"ai-workflow: version=(\d+\.\d+\.\d+)", open(p, encoding="utf-8").read()))
                   if vs and vs != {version}: err(f"ai-workflow-init/{f}: marker version {sorted(vs)} != plugin.json {version}")
 
+          # marketplace.json version must equal plugin.json; every skill must appear in both READMEs
+          try:
+              mk = json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))
+              if mk.get("metadata", {}).get("version") != version:
+                  err(f"marketplace.json version {mk.get('metadata', {}).get('version')!r} != plugin.json {version!r}")
+          except Exception as e:
+              err(f"marketplace.json is not readable: {e}")
+          for readme in ("README.md", "README.ko.md"):
+              rt = open(os.path.join(root, readme), encoding="utf-8").read()
+              for rel in listed:
+                  if f"skills/{os.path.basename(rel)}/" not in rt: err(f"{readme}: skill {os.path.basename(rel)} is not listed")
+          for rel in listed:
+              kp = os.path.join(root, rel, "SKILL.ko.md")
+              if os.path.isfile(kp):
+                  km = re.match(r"---\n(.*?)\n---\n", open(kp, encoding="utf-8").read(), re.S)
+                  if km:
+                      kn = dict(re.findall(r"^([A-Za-z-]+):\s*(.*)$", km.group(1), re.M)).get("name")
+                      if kn and kn != os.path.basename(rel): err(f"{rel}/SKILL.ko.md: name {kn!r} does not match folder")
+
           # generated-content leakage guard
           if os.path.exists(os.path.join(root, "_sandbox-pack")):
               import subprocess

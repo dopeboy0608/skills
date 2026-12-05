@@ -55,7 +55,7 @@ If the target file or refactoring intent is ambiguous, run the interview below.
 
 Read [references/fowler-patterns.md](./references/fowler-patterns.md) and map the identified smells to the most appropriate patterns. Output the following report:
 
-```markdown
+````markdown
 ## 🔍 Refactoring Proposal
 
 ### 1. Target & Identified Code Smells
@@ -86,7 +86,7 @@ Read [references/fowler-patterns.md](./references/fowler-patterns.md) and map th
 
 ### 5. Expected Benefits
 - [readability, cohesion, testability, OCP compliance, etc.]
-```
+````
 
 ---
 
@@ -108,7 +108,7 @@ Once approved, apply changes in this order:
    - Follow the project's existing style conventions (arrow functions, destructuring, naming, etc.).
 
 2. **Static verification**
-   - Run type-check / lint (`lsp_diagnostics` or project's own `tsc --noEmit` / `eslint`) to confirm zero type and reference errors.
+   - Run type-check / lint (the project's own `tsc --noEmit` / `eslint`, or the editor's diagnostics if available) to confirm zero type and reference errors.
    - Confirm existing call sites compile without modification.
 
 3. **Format & organize**

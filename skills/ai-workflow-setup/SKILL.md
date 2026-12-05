@@ -16,12 +16,12 @@ Scaffold references are in this skill's `references/scaffold/` (`fe-scaffold.md`
 
 ## Steps
 
-Ask for confirmation between steps. Write all user-facing text in the language of the project's `CLAUDE.md` (`lang=` in the marker when present). Start with a one-line banner that lists the steps (read choices → CLI → dependencies → quality tools → CI → directories → tools and strategy hook → report), numbered "Step n/5" as you go, so prompts are not mistaken for errors. Do not narrate internal steps such as reading references.
+Ask for confirmation between steps. Write all user-facing text in the language of the project's `CLAUDE.md` (`lang=` in the marker when present). Start with a one-line banner that lists the steps (read choices → CLI → dependencies → quality tools → CI → directories → tools and strategy hook → report), numbered "Step n/8" as you go (one number per item of that list), so prompts are not mistaken for errors. Do not narrate internal steps such as reading references.
 
 **Prompt format** (use it for every approval question in every step, so the steps look the same each time; translate the labels):
 
 ```
-### Step 2/5 · Install a development environment
+### Step 2/8 · Install a development environment
 What this does in one sentence, and what it does NOT do.
 
 1. Rsbuild + React (pnpm)  ← recommended

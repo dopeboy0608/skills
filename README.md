@@ -143,7 +143,7 @@ They do **not** auto-trigger. Neither skill clones or reads any external templat
 
 Notes:
 - `issue-start` reads the issue body (title, body, labels). It does not open external links such as Figma or Confluence by itself; put the requirements you want considered in the issue body, or give them to the large-task skill, which reads design and spec links.
-- A request like "analyze the requirements of issue #N" is not a mode of `issue-start`: it classifies the issue and asks you to choose A or B. For requirements analysis, run the large-task skill (for example `/feature-strategy`).
+- A request like "analyze the requirements of issue #N" is not a mode of `issue-start`: it classifies the issue and asks you to choose A or B. For requirements analysis, run the large-task skill (for example `/feature-strategy`). To prepare for a planning review (conflicts between policy docs and designs, existing code policies), run `/feature-analysis` first.
 
 **Example result** (frontend, `feature-strategy`, GitHub issues, English):
 
