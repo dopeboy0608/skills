@@ -6,6 +6,7 @@
 
 | 스킬 | 설명 |
 | --- | --- |
+| [`feature-analysis`](./skills/feature-analysis/SKILL.ko.md) | **기획 리뷰 전에** 피처를 사전 분석합니다. 정책 문서와 Figma를 읽고 영역별 기준 문서를 정한 뒤, 문서 간·문서 내부의 어긋남과 기존 코드 정책과의 충돌을 목록화해 탭 3개(기획 리뷰, 개발자 노트, 클릭형 시나리오 데모)짜리 아티팩트 하나로 냅니다. FE·BE 모두 사용할 수 있습니다. |
 | [`feature-strategy`](./skills/feature-strategy/SKILL.ko.md) | 기획·디자인이 큰 피처를 "큰 흐름 먼저, 상세는 점진적으로" 구현합니다. 스토리 요구사항 정의 → 하위 작업 로드맵 → 하위 작업별 구현 순서로 진행하며, **커밋 전마다 사람이 확인**합니다. API 계약이 미정이어도 진행할 수 있는 mock 전략을 포함합니다. |
 | [`fowler-refactor`](./skills/fowler-refactor/SKILL.ko.md) | 마틴 파울러의 리팩터링 카탈로그를 적용합니다. 인터뷰 → Before/After 제안 → 승인 후 적용 순서로 진행하며, **기존 호출처에 Breaking Change가 없습니다.** |
 | [`code-organizer`](./skills/code-organizer/SKILL.ko.md) | React/TypeScript 코드의 import와 훅·상태·ref·이펙트 선언을 **로직 변경 없이** 정렬합니다. |
@@ -29,7 +30,7 @@ claude plugin install dopeboy0608-skills
 
 세션 안에서는 `/plugin marketplace add dopeboy0608/skills`, `/plugin install dopeboy0608-skills`, `/reload-plugins` 순서로 실행합니다.
 
-플러그인으로 설치한 스킬은 앞에 플러그인 이름이 붙어 `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor`, `/dopeboy0608-skills:code-organizer`, `/dopeboy0608-skills:ai-workflow-init`, `/dopeboy0608-skills:ai-workflow-setup`로 표시되고 실행됩니다.
+플러그인으로 설치한 스킬은 앞에 플러그인 이름이 붙어 `/dopeboy0608-skills:feature-analysis`, `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor`, `/dopeboy0608-skills:code-organizer`, `/dopeboy0608-skills:ai-workflow-init`, `/dopeboy0608-skills:ai-workflow-setup`로 표시되고 실행됩니다.
 
 ### 모든 에이전트 (npx)
 
@@ -49,7 +50,7 @@ npx skills@latest add dopeboy0608/skills --skill fowler-refactor
 npx skills@latest add dopeboy0608/skills --skill code-organizer --agent opencode
 ```
 
-이 방법으로 설치한 스킬은 `/feature-strategy`, `/fowler-refactor`, `/code-organizer`, `/ai-workflow-init`, `/ai-workflow-setup`으로 실행합니다. Claude Code에서는 설치 후 재시작하거나 세션에서 `/reload-skills`를 실행하세요.
+이 방법으로 설치한 스킬은 `/feature-analysis`, `/feature-strategy`, `/fowler-refactor`, `/code-organizer`, `/ai-workflow-init`, `/ai-workflow-setup`으로 실행합니다. Claude Code에서는 설치 후 재시작하거나 세션에서 `/reload-skills`를 실행하세요.
 
 ### 업데이트
 
@@ -73,6 +74,22 @@ claude plugin marketplace remove dopeboy-skills
 npx skills@latest remove fowler-refactor
 npx skills@latest remove --global code-organizer
 ```
+
+---
+
+## feature-analysis
+
+```
+/feature-analysis <링크…>                     # npx
+/dopeboy0608-skills:feature-analysis <링크…>  # Claude 플러그인
+```
+
+**자동으로 실행되지 않습니다.** 정책 문서와 디자인(Figma) 링크를 함께 넘기세요.
+
+- 시작할 때 한 번에 묻습니다: 역할(FE / BE), 영역별 기준 문서(정책서 vs 디자인), 코드베이스 참조 여부(기준 브랜치, 시작점).
+- 문서 간 어긋남, 디자인 내부 불일치(이전 화면에서 붙여넣은 컬럼·문구), UI 흐름 문제, 기존 코드 정책과의 충돌을 스크린샷 또는 원문 인용을 근거로 목록화합니다.
+- 탭 3개짜리 아티팩트 하나로 냅니다: **기획 리뷰**(회의 참석자 전체용), **개발자 노트**(Markdown 내보내기), 디자인 토큰을 적용한 클릭형 **시나리오 데모**.
+- 리뷰까지만 다룹니다. 구현 계획이나 착수는 하지 않습니다. 사실 조사는 에이전트가, 결정은 회의가 합니다.
 
 ---
 
