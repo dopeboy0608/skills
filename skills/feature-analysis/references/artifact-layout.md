@@ -12,7 +12,7 @@ If the host has its own artifact design guidance (page contract, theming, allowe
 
 ## Header (above the tabs)
 
-- Feature name, analysis date, mode (Full / Approximate).
+- Feature name, analysis date, mode (Full / Approximate), and the artifact's id or file path (so a re-run can find and update it).
 - Sources: each link with title, kind (Spec / Design / Supporting), last-modified when known.
 - Authority preset as a small table (area → governing source).
 - Code base: repo, ref and commit short hash — or "code not referenced".
@@ -45,16 +45,17 @@ Sections, in order (all always present; empty → "No issue found" + reason):
 4. **Design consistency** (`G`) — columns/copy differing between screens; main screen named; "likely pasted from an earlier screen" where it fits.
 5. **UI flow** (`F`) — dead ends, contradicting states, same action with different results.
 6. **Conflicts with how it works today** (`P`, plain-language version) — only the ones a planner can act on, without code terms.
+7. **Needs confirmation** (`N`) — facts to verify that no team owns yet; each says what would settle it and who can. Guesses and unverified suspicions from every pass land here.
 
 ## Tab 2 — Developer
 
-Top: an **Export as Markdown** button that copies sections 1–5 as plain Markdown, so the notes can go into a ticket, a doc or another tool. Do not tailor it to any one tool's format and do not name a follow-up skill.
+Top: an **Export as Markdown** button that copies sections 1–6 as plain Markdown, so the notes can go into a ticket, a doc or another tool. Do not tailor it to any one tool's format and do not name a follow-up skill.
 
 1. **Screen layout** — per flow: `# / flow / entry point / key screens & components / outcome`.
 2. **Functional requirements** — `FR-NN` table per flow.
 3. **Data & fields** — per screen: field, display/edit per mode, format, source field (if known). API-driven: `API field / type / nullable / UI field / transform / default or enum`; unknown cells say "not stated".
 4. **Policies & exceptions** — validation priority table (rank / condition / message title / body, copy verbatim), cascading rules.
-5. **Open questions** — every open `D`, `C`, `G`, `F`, `X`, `N` item ID with one line, so the list survives the export.
+5. **Open questions** — every open `D`, `C`, `G`, `F`, `P`, `X`, `N` item ID with one line, so the list survives the export.
 6. **Questions for the counterpart team** (`X`) — BE for an FE user, FE for a BE user. Full cards, never one-line rows:
    - what the screen needs from the other side, as numbered sub-questions (one answerable question each);
    - how the screen behaves today until it is answered (temporary rule, mock, placeholder field);
@@ -90,7 +91,7 @@ Two levels, always in this order:
 - Tabs and the active tab's chip row stick to the top together (`position: sticky`), so the reader always sees where they are and what is filtered. Switching tabs swaps the chip row.
 - Nothing above the tabs may look or act like a filter, and no control may jump the reader into another tab except a card's own cross-link (e.g. "→ demo step", an ID badge).
 - Chips per tab:
-  - Planning review: All + group (Decisions, Source conflicts, Design consistency, UI flow, Existing policy) + status (Open / Decided, on re-runs) + who answers (Planning, Design, BE, FE).
+  - Planning review: All + group (Decisions, Source conflicts, Design consistency, UI flow, Existing policy, Needs confirmation) + status (Open / Decided, on re-runs) + who answers (Planning, Design, BE, FE).
   - Developer: All + section (Requirement tables 1–5, Counterpart questions, Existing policy conflicts, Impact·screens·edge cases) + status (Open / Decided, on re-runs; applies to cards).
   - Scenario demo: no chip row — the scenario switcher plays that role.
 - Chips are multi-select toggles (`aria-pressed`). "All" is on by default; turning any chip on turns "All" off; turning the last chip off turns "All" back on. Chips of one kind OR together; different kinds narrow each other.

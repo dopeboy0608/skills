@@ -59,21 +59,27 @@ jobs:
           # marketplace.json version must equal plugin.json; every skill must appear in both READMEs
           try:
               mk = json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))
+              if [p.get("name") for p in mk.get("plugins", [])] != [manifest.get("name")]:
+                  err(f"marketplace.json plugin names {[p.get('name') for p in mk.get('plugins', [])]} != plugin.json name {manifest.get('name')!r}")
               if mk.get("metadata", {}).get("version") != version:
                   err(f"marketplace.json version {mk.get('metadata', {}).get('version')!r} != plugin.json {version!r}")
           except Exception as e:
               err(f"marketplace.json is not readable: {e}")
           for readme in ("README.md", "README.ko.md"):
-              rt = open(os.path.join(root, readme), encoding="utf-8").read()
+              try:
+                  rt = open(os.path.join(root, readme), encoding="utf-8").read()
+              except OSError as e:
+                  err(f"{readme} is not readable: {e}"); continue
               for rel in listed:
-                  if f"skills/{os.path.basename(rel)}/" not in rt: err(f"{readme}: skill {os.path.basename(rel)} is not listed")
+                  nm = os.path.basename(rel.rstrip("/"))
+                  if f"skills/{nm}/" not in rt: err(f"{readme}: skill {nm} is not listed")
           for rel in listed:
               kp = os.path.join(root, rel, "SKILL.ko.md")
               if os.path.isfile(kp):
                   km = re.match(r"---\n(.*?)\n---\n", open(kp, encoding="utf-8").read(), re.S)
                   if km:
                       kn = dict(re.findall(r"^([A-Za-z-]+):\s*(.*)$", km.group(1), re.M)).get("name")
-                      if kn and kn != os.path.basename(rel): err(f"{rel}/SKILL.ko.md: name {kn!r} does not match folder")
+                      if kn and kn != os.path.basename(rel.rstrip("/")): err(f"{rel}/SKILL.ko.md: name {kn!r} does not match folder")
 
           # generated-content leakage guard
           if os.path.exists(os.path.join(root, "_sandbox-pack")):

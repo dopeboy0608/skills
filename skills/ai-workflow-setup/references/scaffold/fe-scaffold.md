@@ -28,6 +28,6 @@ src/
 ## Notes
 
 - Anything used by two or more domains goes under `common/`, grouped by kind (`components/`, `hooks/`, `utils/`, `types/`, `constants/`). Later shared files (utilities, types, constants) then have one obvious home instead of scattering at the top of `src/`.
-- Create the subfolders of `common/` and the domain-only subfolders (`queries/`, `store/`, `types.ts`, `constants.ts`) when they become necessary. At setup time, create only `common/components/` (and the domain folders the user names); do not create all of them as empty folders up front.
+- Create the subfolders of `common/` and the domain-only subfolders (`queries/`, `store/`, `types.ts`, `constants.ts`) when they become necessary. At setup time, create only `features/`, `common/components/` and the domain folders the user names (ask once; an empty answer means none); do not create all of them as empty folders up front.
 - Do not confuse `common/components/` (shared) with `features/<domain>/components/` (domain-only). Promote a component to `common/` once two or more features use it; likewise move a domain-only type or constant to `common/types/` or `common/constants/` when a second domain needs it.
 - Do not leave API call logic inline in components/hooks; split it into utility functions under `api/`.

@@ -2,7 +2,7 @@
 
 Source for the generated `CLAUDE.md`. Fill every `{{SLOT}}` from the interview and the selected presets, then translate all prose into the user's language (see the language table in `SKILL.md`). Keep every instruction below the marker line. Remove this header, and drop any section whose slot is empty only if the section says so.
 
-Slots: `{{PROJECT_PURPOSE}}`, `{{COMMANDS}}`, `{{DIR_STRUCTURE}}`, `{{TECH_STACK}}`, `{{STRATEGY_SKILL}}` (once, in the large-task bullet; absent when the strategy is `none`), `{{TRACKER_RULES}}` (from `trackers/<tracker>.md`; the block of the selected tracker only — GitHub issue management, "Work tracking" for none, or the delegated section for another tracker), `{{STRATEGY_RULES}}` (from `strategies/<strategy>.md`, "Workflow rules" block; absent when the strategy is `none`, see `strategies/none.md` for the other edits), `{{MARKER}}` (the settings marker line).
+Slots: `{{PROJECT_PURPOSE}}`, `{{COMMANDS}}`, `{{DIR_STRUCTURE}}`, `{{TECH_STACK}}`, `{{STRATEGY_SKILL}}` (once, in the large-task bullet; absent when the strategy is `none`), `{{TRACKER_RULES}}` (from `trackers/<tracker>.md`; the block of the selected tracker only — GitHub issue management, "Work tracking" for none, or the delegated section for another tracker), `{{STRATEGY_RULES}}` (from `strategies/<strategy>.md`, "Workflow rules" block; absent when the strategy is `none`, see `strategies/none.md` for the other edits), `{{MARKER}}` (the settings marker line), `{{LARGE_TASK_NOTE}}` (only inside the tracker `none` block).
 
 ---BEGIN---
 # CLAUDE.md
@@ -70,7 +70,7 @@ This file, `docs/ARCHITECTURE.md`, and `.claude/skills/issue-start/SKILL.md` des
 
 - **What to update**: "Commands", "Tech stack", and "Directory structure" here; the matching lines of `docs/ARCHITECTURE.md`; the CI file under `.github/workflows/` if it runs the changed commands.
 - **How**: show a short before/after of each document and write it only after the user approves. Change only the lines that the change affects.
-- **Not automatic**: changing the large-task strategy or the issue tracker affects the marker on the second line and several sections. Do not patch these piecemeal; tell the user which sections are affected and edit them together when the user asks.
+- **Not automatic**: changing the large-task strategy or the issue tracker affects the marker line (the first line under the title) and several sections. Do not patch these piecemeal; tell the user which sections are affected and edit them together when the user asks.
 - If a document contradicts what the project actually does, say so and ask which one is right before editing.
 
 ## Daily work history log

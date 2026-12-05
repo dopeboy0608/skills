@@ -2,7 +2,9 @@
 
 Create this as `.claude/skills/issue-start/SKILL.md` in the project. Replace the slots, translate the body into the user's language (keep the frontmatter keys, and keep `name` as `issue-start`), and show the result in the approval list.
 
-Tracker slots (`{{ARG_NOUN}}`, `{{ARG_HINT}}`, `{{ITEM_INPUT}}`, `{{ISSUE_LOOKUP}}`, `{{TRACKER_SECTION_NAME}}`, `{{LABEL_STEP}}` (a whole bullet line, or removed), `{{BRANCH_PATTERN}}`, `{{BRANCH_TYPE_RULE}}`, `{{HANDOFF_EXAMPLE}}`) all come from the selected tracker fragment ("Slot values"). Slots: `{{STRATEGY_SKILL}}` — substituted in exactly **one** place (step 6). `{{STRATEGY_INVOKE_NOTE}}` — from the strategy fragment (step 6; drop the sentence when empty). `{{STRATEGY_PRECHECK}}` — from the strategy fragment (a whole bullet under step 4, or removed when empty). `{{ISSUE_LOOKUP}}` — from the tracker fragment (step 2). `{{DEFAULT_BRANCH_NOTE}}` — name the repository's actual default branch (check `git symbolic-ref --short HEAD` or `git branch`), for example "this repository uses `master`".
+**Frontmatter safety**: write every frontmatter value as a double-quoted YAML string (turn inner double quotes into single quotes). In a bare YAML value a space followed by `#` starts a comment and `: ` makes the line invalid, and both happen easily when translating (`(예: …)`, `#N`). After writing, re-read the frontmatter once and confirm that each value is quoted and complete.
+
+Tracker slots (`{{ARG_NOUN}}`, `{{TRIGGER_PHRASES}}`, `{{ARG_HINT}}`, `{{ITEM_INPUT}}`, `{{ISSUE_LOOKUP}}`, `{{TRACKER_SECTION_NAME}}`, `{{LABEL_STEP}}` (a whole bullet line, or removed), `{{BRANCH_PATTERN}}`, `{{BRANCH_TYPE_RULE}}`, `{{HANDOFF_EXAMPLE}}`) all come from the selected tracker fragment ("Slot values"). Slots: `{{STRATEGY_SKILL}}` — substituted in exactly **one** place (step 6). `{{STRATEGY_INVOKE_NOTE}}` — from the strategy fragment (step 6; drop the sentence when empty). `{{STRATEGY_PRECHECK}}` — from the strategy fragment (a whole bullet under step 4, or removed when empty). `{{ISSUE_LOOKUP}}` — from the tracker fragment (step 2). `{{DEFAULT_BRANCH_NOTE}}` — name the repository's actual default branch (check `git symbolic-ref --short HEAD` or `git branch`), for example "this repository uses `master`".
 
 Do not write the routing criteria into this file: `docs/ARCHITECTURE.md` ("Task routing criteria") is the single source.
 
@@ -10,8 +12,8 @@ Do not write the routing criteria into this file: `docs/ARCHITECTURE.md` ("Task 
 ```markdown
 ---
 name: issue-start
-description: Standard starting point for issue work. Takes {{ARG_NOUN}}, reads it, recommends "small task (implement directly)" or "large task (strategy skill)" with reasons, and branches after the user confirms. Triggered by "start issue #N", "pick up the issue", or an explicit /issue-start call.
-argument-hint: {{ARG_HINT}}
+description: "Standard starting point for issue work. Takes {{ARG_NOUN}}, reads it, recommends 'small task (implement directly)' or 'large task (strategy skill)' with reasons, and branches after the user confirms. Triggered by {{TRIGGER_PHRASES}}, or an explicit /issue-start call."
+argument-hint: "{{ARG_HINT}}"
 ---
 
 # issue-start
@@ -34,7 +36,7 @@ The standard entry point once an issue is registered. The routing criteria live 
    - **Path A:** create the branch now. **Path B:** do not create a branch here; the single story branch is created when the strategy skill reaches implementation, following the strategy rules in CLAUDE.md.
 6. **Branch**:
    - **A**: no skill call; start implementing in this conversation from the issue content. Afterwards run the format/lint/test commands from the "Commands" section of CLAUDE.md. Commit/PR/merge only on the user's explicit request.
-   - **B**: the strategy skill is run by the user, so do not call it with the Skill tool and do not imitate its procedure. Hand off instead: finish the common preparation the user approved, then print one paste-ready command for the user to run, with the identifier, title, a body summary, and any facts already known from the issue. Example: `/{{STRATEGY_SKILL}} {{HANDOFF_EXAMPLE}}`. {{STRATEGY_INVOKE_NOTE}} Tell the user that the label/branch work is already done. If the user says the command is not found, tell them to run `ai-workflow-setup` (it checks what the strategy needs) and stop.
+   - **B**: the strategy skill is run by the user, so do not call it with the Skill tool and do not imitate its procedure. Hand off instead: finish the common preparation the user approved, then print one paste-ready command for the user to run, with the identifier, title, a body summary, and any facts already known from the issue. Example: `/{{STRATEGY_SKILL}} {{HANDOFF_EXAMPLE}}`. {{STRATEGY_INVOKE_NOTE}} Tell the user which preparation is already done (for example the label); the branch is created later by the strategy skill. If the user says the command is not found, tell them to run `ai-workflow-setup` (it checks what the strategy needs) and stop.
 
 ## What this skill does not do
 
@@ -45,7 +47,7 @@ The standard entry point once an issue is registered. The routing criteria live 
 
 ## Variant: no strategy (`strategy=none`)
 
-Use this body instead of the one above. It has no large-task path, no `{{STRATEGY_SKILL}}`, and no routing step. Keep the same frontmatter keys; change `description` to: "Standard starting point for issue work. Takes {{ARG_NOUN}}, reads it, prepares the label and branch after the user confirms, and starts implementing. Triggered by "start issue #N", "pick up the issue", or an explicit /issue-start call."
+Use this body instead of the one above. It has no large-task path, no `{{STRATEGY_SKILL}}`, and no routing step. Keep the same frontmatter keys; change `description` to the double-quoted string: "Standard starting point for issue work. Takes {{ARG_NOUN}}, reads it, prepares the branch (and the label, when the tracker uses labels) after the user confirms, and starts implementing. Triggered by {{TRIGGER_PHRASES}}, or an explicit /issue-start call."
 
 ---BEGIN---
 ```markdown

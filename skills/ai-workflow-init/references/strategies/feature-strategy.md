@@ -30,7 +30,7 @@ Write this block into CLAUDE.md, translated, directly after the "Starting work o
 
 ## Tracker variants of the rules
 
-Use the bullets of the selected tracker in place of the first six bullets of the block above (the "Skill" bullet and everything from "Checkpoints" on stay as they are).
+Use the bullets of the selected tracker in place of the six bullets from "Feature document" to "Draft PR" in the block above (the "Skill" bullet and everything from "Checkpoints" on stay as they are). In the kept "Skill" bullet, replace "with the issue number, title, and a body summary" by "with the task title and a requirements summary" for tracker `none`, and by "with the ticket key, title, and a body summary" for tracker `custom`.
 
 ### tracker = github
 

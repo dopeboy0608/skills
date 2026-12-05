@@ -16,6 +16,8 @@ Scaffold references are in this skill's `references/scaffold/` (`fe-scaffold.md`
 
 ## Steps
 
+**Numbering.** The banner numbers are only for the user; this file refers to its own sections by their headings ("step 3" below means section 3). Mapping: sections 0–1 → Step 1/8, section 2 → Step 2/8, 2b → Step 3/8, 2c → Step 4/8, 2d → Step 5/8, sections 3 and 3b → Step 6/8, section 4 → Step 7/8, section 5 → Step 8/8. The approval prompt of 3b is shown as part of Step 6/8.
+
 Ask for confirmation between steps. Write all user-facing text in the language of the project's `CLAUDE.md` (`lang=` in the marker when present). Start with a one-line banner that lists the steps (read choices → CLI → dependencies → quality tools → CI → directories → tools and strategy hook → report), numbered "Step n/8" as you go (one number per item of that list), so prompts are not mistaken for errors. Do not narrate internal steps such as reading references.
 
 **Prompt format** (use it for every approval question in every step, so the steps look the same each time; translate the labels):
@@ -24,19 +26,20 @@ Ask for confirmation between steps. Write all user-facing text in the language o
 ### Step 2/8 · Install a development environment
 What this does in one sentence, and what it does NOT do.
 
-1. Rsbuild + React (pnpm)  ← recommended
-2. Vite + React (npm)
-3. Skip (I will set it up myself)
+1. Vite + React (npm)
+2. Rsbuild + React (pnpm)  ← recommended
+3. Next.js
+4. Skip (I will set it up myself)
 
 Command: `pnpm create rsbuild@latest`
 Creates: package.json, rsbuild config, src/ entry files
-> Run option 1 now? (yes / pick another / skip)
+> Run option 2 now? (yes / pick another / skip)
 ```
 
 Always show: step title, one-sentence purpose, the choices (or the single proposed action), the exact command, what will be created or changed, and a closing one-line question. Mark the recommended choice with `← recommended`. Keep each prompt under ~12 lines.
 
 ### 0. Read the project's choices
-Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… strategy=… tracker=… stack=… -->` gives the strategy, tracker, and stack. If the file or marker is missing, tell the user to run `/ai-workflow-init` first (or ask for the three values and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in step 3b.
+Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… strategy=… tracker=… stack=… lang=… -->` gives the strategy, tracker, stack, and document language. If the file or marker is missing, tell the user to run `/ai-workflow-init` first (or ask for the three values and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in step 3b.
 
 ### 1. Judge the stack
 Use `stack=` from the marker; if absent or unclear, ask "frontend, backend, or full-stack?".
@@ -55,6 +58,7 @@ This step **installs a development environment**: a generator CLI creates the ma
 - Create directories **only after** this step; creating them first conflicts with what the CLI generates. If the CLI refuses a non-empty directory (because of `CLAUDE.md`, `docs/`, `.claude/`), propose a temp directory and moving the result in, or let the user decide; never delete the existing files.
 
 ### 2b. Install dependencies (separate approval)
+If step 2 was skipped and the project has no manifest, skip 2b and 2c: say that dependencies and quality tools need a manifest, and that re-running `/ai-workflow-setup` after the user creates one is safe.
 Right after the generator, ask separately: "Install dependencies now (`<pm> install`)?" with the package manager from `CLAUDE.md` or the generator choice. Run it only after a yes. Expected result: a lockfile (`pnpm-lock.yaml`, `package-lock.json`, ...) appears and `node_modules/` fills; check that `node_modules` is git-ignored and tell the user to commit the lockfile. If any other tracked file changed (`package.json`, config), show the diff. If the user declines, say that dev/build commands will not work until they install.
 
 ### 2c. Formatter, linter and test tools (separate approvals)
@@ -66,7 +70,7 @@ Follow `references/ci-workflow.md`: one GitHub Actions file that runs the script
 ### 3. Add missing directories (folders only, no installation)
 Say plainly that this step only creates empty folders (each with a `.gitkeep`); it installs nothing and creates no code files.
 - Show what already exists (including what the CLI created).
-- Frontend → `references/scaffold/fe-scaffold.md`; backend → `be-scaffold.md`; full-stack → show both and ask which layout goes where (for example `frontend/` and `backend/`, or the repository's existing split).
+- Frontend → `references/scaffold/fe-scaffold.md` (ask once which domain folders under `features/` to start with; an empty answer creates only `features/` itself); backend → `be-scaffold.md`; full-stack → show both and ask which layout goes where (for example `frontend/` and `backend/`, or the repository's existing split).
 - Ask "Add this structure on top?". If yes, create **only the directories that do not exist yet**, each with a `.gitkeep`. Never overwrite or move existing files and never create code files. Create the optional domain-only subfolders only when needed, as the reference says. Declining or "another structure already exists" skips the step.
 
 ### 3b. Sync the documents with what now exists

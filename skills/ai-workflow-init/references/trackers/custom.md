@@ -6,6 +6,7 @@ The user names a tracker. The skill writes the name and delegates everything els
 
 - Ask: "Which tracker do you use (name only)?" Accept letters, digits, spaces, `-`, `.`; reject anything else and ask again. Do not check that the tracker or its tool exists.
 - Marker value: `tracker=custom:<name>` with spaces replaced by `-`.
+- `{{TRIGGER_PHRASES}}` → "'start ticket <KEY>', 'pick up the ticket'".
 - `{{ARG_NOUN}}` → "a ticket key". `{{ARG_HINT}}` → "ticket key (e.g. ABC-24)".
 - `{{ITEM_INPUT}}` → "**Ticket**: if `$ARGUMENTS` has none, ask the user for the ticket key."
 - `{{ISSUE_LOOKUP}}` → "read the ticket in <name> with whatever tool is available in this session for that tracker (an MCP connector, its CLI, or a pasted description). If no tool can read it, ask the user to paste the title and description. Do not guess ticket content."

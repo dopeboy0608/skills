@@ -58,6 +58,7 @@ A practical reference catalog based on Martin Fowler's *Refactoring: Improving t
 - **Concept**: Bundle a recurring group of arguments into a single object / interface.
 - **TS/React**:
   - `(startDate, endDate, keyword, page)` → `(params: SearchFilterParams)`
+- **Compatibility**: this changes a public signature too; keep the old parameter list as a thin wrapper that builds the object and delegates, and migrate callers only with the user's approval.
 
 ---
 

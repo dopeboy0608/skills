@@ -25,12 +25,13 @@ Keep UI copy quoted from the design **verbatim**, whatever its language.
 
 ## Phase 0. Detect the environment
 
-Decide the mode by which tools exist — do not ask:
+Decide each of these by which tools exist — do not ask:
 
-| Signal | Mode |
+| Question | How to decide |
 |---|---|
-| Shell + git available, and design MCP tools for code/tokens (e.g. Figma `get_design_context`, `get_variable_defs`) | **Full** — demo uses the design's real tokens and structure |
-| No shell/git, or no design-code tools (e.g. Cowork, chat with attachments) | **Approximate** — demo is rebuilt from screenshots; mark it "approximate" at the top of the demo tab |
+| Demo fidelity | A design tool for code/tokens is available (e.g. Figma `get_design_context`, `get_variable_defs`) → **Full**: the demo uses the design's real tokens and structure. Otherwise → **Approximate**: the demo is rebuilt from screenshots; mark it "approximate" at the top of the demo tab. |
+| Design images | A design tool that renders frames (e.g. `get_screenshot`) → use it. None → ask the user in Phase 1 for PNG exports of the frames the links point to, and use those (no cropping). |
+| Code access | git available → read refs without checking out (Phase 4). No git but an attached project folder → read the folder as it is. Neither → skip the code pass and write "code not referenced". |
 
 If the host has an Artifact tool, publish there. Otherwise write a single self-contained HTML file and give the user its path.
 
@@ -44,12 +45,13 @@ Give a recommended answer for each.
    Default: FE → "Spec + design detail", BE → "Spec only". Show which of the user's links falls under which source, **with each source's last-modified date** (and the design's change log date when it has one).
    If the source that would govern policy is clearly older than the other (e.g. spec 2 weeks older than a design marked "reviewed"), say so in the question and offer "newer source governs where they differ" as an option — see [references/source-authority.md](references/source-authority.md).
 3. **Reference the codebase?** — yes / no.
-   - Approximate mode: ask the user to attach the project folder.
-   - If yes: **base ref** — default the first remote branch found among `prod`, `main`, `master`; offer the 3–5 most recently updated remote branches as alternatives.
+   - If yes and git is not available: ask the user to attach the project folder.
+   - If yes: **base ref** — default the first remote branch found among `prod`, `main`, `master`, checked in this order (see [references/code-pass.md](references/code-pass.md)); offer the 3–5 most recently updated remote branches as alternatives.
    - **Starting point** (optional) — screen path, file, or module. Ask for it now; if it is empty and the first keyword sweep is too broad (see Phase 4), ask again then.
-   - **Other repo** (optional) — path to a counterpart repo (BE for an FE user, FE for a BE user) to cross-check the API contract.
+   - **Other repo** (optional) — path to a counterpart repo (BE for an FE user, FE for a BE user) to cross-check the API contract. Its base ref follows the same rule; ask for it now if its default branch may differ.
+4. **Design images** — only when Phase 0 found no tool that renders frames: ask for PNG exports of the frames the links point to.
 
-Do not start reading until these are answered. Questions that come up later go into the artifact as "needs confirmation" — the only mid-run stop is the main-screen question in Phase 3.
+Do not start reading until these are answered. Questions that come up later go into the artifact as "needs confirmation". The only mid-run stops are the main-screen question in Phase 3 and, when the keyword sweep is too broad, the starting-point question in Phase 4.
 
 ## Phase 2. Read the sources
 
@@ -66,7 +68,7 @@ Do not start reading until these are answered. Questions that come up later go i
    - Save every screenshot you read as a file; the same files become the artifact's evidence images.
 2. **Pick the main screen** for each flow by these signals, in order:
    frame or section name (feature name, "main", flow start) → start of the prototype flow → most design annotations → "Ready for dev" status → latest edits.
-   If signals disagree or none apply, **stop and ask** the user for the section link of the main screen. This is the only mid-run question.
+   If signals disagree or none apply, **stop and ask** the user for the section link of the main screen. This is one of the two allowed mid-run questions (the other is the starting point in Phase 4).
 3. Compare every other screen against the main screen: column sets and order, labels, button copy, message copy, field formats.
    A mismatch on a secondary screen is reported as **"likely pasted from an earlier screen"**, with the main screen's value as the default reading — never silently fixed.
 4. Check the **UI flow** with [references/review-checklist.md](references/review-checklist.md): every entry point has an exit, states line up across screens, the same action produces the same result everywhere, no step relies on data the previous step never collected — and how the new parts interact with the existing ones (existing buttons on new states, unsaved edits, when an inline change is committed).
@@ -76,7 +78,7 @@ Do not start reading until these are answered. Questions that come up later go i
 
 Follow [references/code-pass.md](references/code-pass.md). In short:
 
-- Read the base ref **without checking it out**: `git grep <ref>`, `git show <ref>:<path>`, `git log <ref>`. Never switch branches or touch the working tree.
+- Read the base ref **without checking it out**: `git grep -e <pattern> <ref>`, `git show <ref>:<path>`, `git log <ref>`. Never switch branches or touch the working tree.
 - Find where the feature lands; trace existing validations, state rules, permissions, and shared components it passes through.
 - Flag **existing policy conflicts**: an existing rule (validation order, status guard, disabled condition, save filter) that would block or silently change the new flow.
 - Build the **"screens to check"** table from router and menu definitions. Routes may live in path constants rather than a router file, and menu labels may come from a server menu API — then use the design's tab/page titles and say so. If nothing can be found, write "not found in code" — never drop the table.
@@ -98,7 +100,7 @@ Every review section is always present. If a section has nothing, write "No issu
 
 ## Phase 6. Re-runs
 
-One feature = one artifact. On a re-run for the same feature, update the same artifact in place and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host.
+One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, find it there (or ask the user for the link) and update the same artifact in place and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host.
 
 **Applying answers** (the usual re-run: the user brings answers from the review, a planner, or BE):
 

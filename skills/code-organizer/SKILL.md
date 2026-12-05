@@ -44,7 +44,7 @@ Names in this document (`@/store`, `@/features`, `@/components`, …) are **exam
 5. Constants / types / assets
    Inner order:
    a. constants (@/constants/*, @/features/*/constants)
-   b. types (@/types/*, @/features/*/types, `import type`)
+   b. types (@/types/*, @/features/*/types, `import type` of project modules)
    c. SVG / image / other assets (@/assets/*)
 ```
 
@@ -52,7 +52,7 @@ Names in this document (`@/store`, `@/features`, `@/components`, …) are **exam
 
 - `import type` goes in group 5-b, after any regular imports in that group. A type import from an external package (`import type { FC } from 'react'`) stays with its package in group 1.
 - **Side-effect imports** (`import './styles.css'`, `import 'reflect-metadata'`, polyfills) keep their exact position relative to the imports around them: their order can change CSS precedence or initialization. Sort only the runs of normal imports between them.
-- Assets always come last.
+- Assets always come last. Side-effect imports such as `import './styles.css'` are not assets for this rule; they stay where they are (see below).
 - Relative imports within the same feature follow group 3's inner order (components → hooks → queries → store).
 - **Never reorder names inside a named import.**
 
