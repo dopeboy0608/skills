@@ -89,7 +89,7 @@ One question at a time, each with your recommended answer; skip anything already
 ### 4. Summary and next step
 Report what was created and skipped (short list), then tell the user:
 
-> Next, run `/ai-workflow-setup` (in a plugin install: `/dopeboy0608-skills:ai-workflow-setup`). It runs the scaffolding CLI for your stack, adds the directory structure, and checks the tools the workflow needs (`gh` only when the tracker is GitHub, and the `dopeboy0608-skills` plugin).
+> Next, run `/ai-workflow-setup` (in a plugin install: `/dopeboy0608-skills:ai-workflow-setup`). It runs the scaffolding CLI for your stack, adds the directory structure, and checks the tools the workflow needs (`gh` only when the tracker is GitHub, and the `dopeboy0608-skills` plugin when the stack or strategy needs it).
 
 State the **requirement of the selected strategy** (from its fragment's "Requires" line) in the summary, for example: "The large-task path only works once `speckit` is installed; `/ai-workflow-setup` will check it." For `none`, say that large issues are not routed anywhere and should be split first. Do not mention strategies that were not selected.
 
