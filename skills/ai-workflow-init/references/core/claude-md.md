@@ -24,11 +24,11 @@ Do not implement features outside the current scope without discussing it first.
 - After writing or changing code, run the formatter/linter and fix issues before committing. If a pre-commit hook (husky + lint-staged, etc.) exists, make sure it runs on the changed files.
 - For **new code** (files/functions/components added in this task), finish by running `/code-organizer` (`dopeboy0608-skills`) to sort imports and the hook/state/effect layout inside components. Then, if it seems worthwhile, ask `/fowler-refactor` (same skill set) for structure improvements and review them; apply code changes only after the user approves. Neither skill changes behavior without a prior proposal, so they are safe on new code.
 - Do **not** auto-apply `/code-organizer` to **existing code**; large diffs collide with collaborators. Do it only when the user explicitly asks. Same for `/fowler-refactor`: use it on existing code only when the user invokes it.
-- Leave comments that explain WHY (hidden constraints, non-obvious behavior, trade-offs). Express WHAT through names and do not repeat it in comments. This rule overrides Claude Code's default "write no comments" behavior.
+- Leave comments that explain WHY (hidden constraints, non-obvious behavior, trade-offs). Express WHAT through names and do not repeat it in comments. In this project, prefer these comments over a "write no comments" default.
 
 ## Test harness criteria
 
-Apply the following automatically, even without a request (see `docs/ARCHITECTURE.md`).
+Apply the following whenever you write or change code, even without a request, and tell the user in one line which of them you applied (see `docs/ARCHITECTURE.md`).
 
 - Write the test first, then the implementation (TDD) for pure functions with clear inputs/outputs and no side effects. The target criteria are in "TDD criteria" of `docs/ARCHITECTURE.md`.
 - When adding or changing external API calls, verify the success and error responses as tests (with MSW or similar on the frontend).
@@ -78,7 +78,7 @@ This file, `docs/ARCHITECTURE.md`, and `.claude/skills/issue-start/SKILL.md` des
 Commit history alone does not explain why a change was made, so keep a per-day timeline in `docs/history/YYYY-MM-DD.md`. This directory is git-ignored (internal notes; track it in git instead if the repository is private).
 
 - **Unit**: record once per completed user request (one task), not per commit.
-- **When**: record automatically, without asking.
+- **When**: at the end of each task, without asking again (the user approved this behavior when approving this file); mention the new entry in one line.
 - **Format**:
   ```
   ## HH:MM — <title>
@@ -93,7 +93,7 @@ Commit history alone does not explain why a change was made, so keep a per-day t
 Conversations or work that count as problem solving (debugging, root-cause analysis, technical decisions such as why an approach does not work) are recorded cumulatively in `docs/TROUBLE_SHOOTING.md`. Unlike the history log, this file is tracked by git (a public reference for anyone who hits the same problem).
 
 - **Record**: finding a root cause ("why it fails") or choosing between alternatives. Not plain feature work.
-- **When**: record automatically, without asking.
+- **When**: at the end of each task, without asking again (the user approved this behavior when approving this file); mention the new entry in one line.
 - **Format**:
   ```
   ## YYYY-MM-DD HH:MM — <problem/topic>
