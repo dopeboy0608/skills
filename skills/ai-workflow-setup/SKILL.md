@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # AI Workflow Setup
 
-Turn the rule documents into a working development environment. Run it after `ai-workflow-init`, or on its own in a project that already has `CLAUDE.md` with the `ai-workflow:` marker. Safe to re-run: existing directories and files are never overwritten or moved (they change only through the approved edits in step 3b and the strategy hook).
+Turn the rule documents into a working development environment. Run it after `ai-workflow-init`, or on its own in a project that already has `CLAUDE.md` with the `ai-workflow:` marker. Safe to re-run: existing directories and files are never overwritten or moved (they change only through edits you approved: the scaffold and quality-tool steps, step 3b and the strategy hook).
 
 > **Explicit invocation only.** Run only when the user calls `/ai-workflow-setup`.
 >
