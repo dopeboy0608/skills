@@ -6,6 +6,7 @@ Agent skills for setting up an AI coding workflow, planning features, refactorin
 
 | Skill | What it does |
 | --- | --- |
+| [`feature-analysis`](./skills/feature-analysis/SKILL.md) | Pre-analyzes a feature **before a planning review**: reads policy docs and Figma, decides which source governs each area, lists conflicts between and inside sources, cross-checks existing code policies, and publishes one artifact with three tabs (planning review, developer notes, clickable scenario demo). Works for frontend and backend roles. |
 | [`feature-strategy`](./skills/feature-strategy/SKILL.md) | Plans a large, design-heavy feature as "big flow first, details incrementally": requirements on the story, a sub-task roadmap, then one sub-task at a time with a **human check before every commit**. Includes a mock strategy for when the API contract isn't ready. |
 | [`fowler-refactor`](./skills/fowler-refactor/SKILL.md) | Applies Martin Fowler's refactoring catalog. It interviews you, proposes a Before/After plan, and changes code only after you approve, with **zero breaking changes** to existing callers. |
 | [`code-organizer`](./skills/code-organizer/SKILL.md) | Reorders imports and hook/state/ref/effect declarations in React/TypeScript code **without changing logic**. |
@@ -27,9 +28,9 @@ claude plugin marketplace add dopeboy0608/skills
 claude plugin install dopeboy0608-skills
 ```
 
-Or inside a session: `/plugin marketplace add dopeboy0608/skills`, then `/plugin install dopeboy0608-skills`, then `/reload-plugins`.
+Or inside a session: `/plugin marketplace add dopeboy0608/skills`, then `/plugin install dopeboy0608-skills`, then `/reload-plugins`. In one step: `/plugin install dopeboy0608-skills --marketplace dopeboy0608/skills`.
 
-Plugin skills are namespaced: they show up and run as `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor`, `/dopeboy0608-skills:code-organizer`, `/dopeboy0608-skills:ai-workflow-init` and `/dopeboy0608-skills:ai-workflow-setup`.
+Plugin skills are namespaced: they show up and run as `/dopeboy0608-skills:feature-analysis`, `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor`, `/dopeboy0608-skills:code-organizer`, `/dopeboy0608-skills:ai-workflow-init` and `/dopeboy0608-skills:ai-workflow-setup`.
 
 ### Any agent (npx)
 
@@ -49,7 +50,7 @@ npx skills@latest add dopeboy0608/skills --skill fowler-refactor
 npx skills@latest add dopeboy0608/skills --skill code-organizer --agent opencode
 ```
 
-Skills installed this way run as `/feature-strategy`, `/fowler-refactor`, `/code-organizer`, `/ai-workflow-init` and `/ai-workflow-setup`. In Claude Code, restart the session or run `/reload-skills` after installing.
+Skills installed this way run as `/feature-analysis`, `/feature-strategy`, `/fowler-refactor`, `/code-organizer`, `/ai-workflow-init` and `/ai-workflow-setup`. In Claude Code, restart the session or run `/reload-skills` after installing.
 
 ### Update
 
@@ -73,6 +74,22 @@ claude plugin marketplace remove dopeboy-skills
 npx skills@latest remove fowler-refactor
 npx skills@latest remove --global code-organizer
 ```
+
+---
+
+## feature-analysis
+
+```
+/feature-analysis <links…>                     # npx
+/dopeboy0608-skills:feature-analysis <links…>  # Claude plugin
+```
+
+It does **not** auto-trigger. Pass policy-doc and design (Figma) links.
+
+- Asks once up front: role (FE / BE), which source governs each area (spec vs design), and whether to reference the codebase (base branch, starting point).
+- Lists conflicts between sources and inside the design (columns or copy pasted from an earlier screen), UI-flow problems, and conflicts with existing code policies, each with a screenshot or verbatim quote as evidence.
+- Publishes one artifact with three tabs: **planning review** (for the whole room), **developer** notes (with Markdown export), and a clickable **scenario demo** that uses the design's tokens.
+- It stops at the review: it does not plan or start implementation. The agent finds facts; the meeting decides.
 
 ---
 
@@ -126,7 +143,7 @@ They do **not** auto-trigger. Neither skill clones or reads any external templat
 
 Notes:
 - `issue-start` reads the issue body (title, body, labels). It does not open external links such as Figma or Confluence by itself; put the requirements you want considered in the issue body, or give them to the large-task skill, which reads design and spec links.
-- A request like "analyze the requirements of issue #N" is not a mode of `issue-start`: it classifies the issue and asks you to choose A or B. For requirements analysis, run the large-task skill (for example `/feature-strategy`).
+- A request like "analyze the requirements of issue #N" is not a mode of `issue-start`: it classifies the issue and asks you to choose A or B. For requirements analysis, run the large-task skill (for example `/feature-strategy`). To prepare for a planning review (conflicts between policy docs and designs, existing code policies), run `/feature-analysis` first.
 
 **Example result** (frontend, `feature-strategy`, GitHub issues, English):
 

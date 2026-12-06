@@ -16,7 +16,7 @@
 ```bash
 rm -rf _sandbox-pack/.claude/skills
 mkdir -p _sandbox-pack/.claude/skills
-cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy _sandbox-pack/.claude/skills/
+cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy skills/feature-analysis _sandbox-pack/.claude/skills/
 # 처음 한 번만: 아래 사용법을 _sandbox-pack/README.txt로 적어 두면 편합니다
 ```
 
@@ -46,7 +46,7 @@ cp -R <repo>/_sandbox-pack/.claude .           # 매번 빈 디렉터리에서
 
 ## 구조 검증
 
-CI(`.github/workflows/validate.yml`)가 `plugin.json`, 등록된 모든 스킬의 `SKILL.md`·`SKILL.ko.md` 존재와 frontmatter `name`(폴더명과 일치)·`description`, 매니페스트에 빠진 스킬 폴더, `ai-workflow-init`의 마커 버전과 플러그인 버전 일치, `_sandbox-pack` 미추적 여부를 모든 PR에서 확인하며, PR 템플릿에 시나리오 체크리스트가 들어 있습니다. 로컬에서 같은 검증을 하려면 그 워크플로 파일의 `run:` 단계를 레포 루트에서 그대로 실행하세요.
+CI(`.github/workflows/validate.yml`)가 `plugin.json`, 등록된 모든 스킬의 `SKILL.md`·`SKILL.ko.md` 존재와 frontmatter `name`(폴더명과 일치)·`description`, 매니페스트에 빠진 스킬 폴더, `ai-workflow-init`의 마커 버전과 플러그인 버전 일치, `marketplace.json`의 버전·플러그인 이름과 `plugin.json`의 일치, 두 README에 모든 스킬이 있는지, `SKILL.ko.md`에 frontmatter가 있으면 그 `name`이 폴더명과 일치하는지(frontmatter가 없는 한글판은 허용), `_sandbox-pack` 미추적 여부를 모든 PR과 `master` 푸시에서 확인하며, 시나리오 체크리스트는 이 가이드에 있고 PR 템플릿이 이를 가리킵니다. 로컬에서 같은 검증을 하려면 그 워크플로 파일의 `run:` 단계를 레포 루트에서 그대로 실행하세요.
 
 ## 버전 규칙
 

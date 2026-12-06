@@ -44,14 +44,15 @@ React / TypeScript 프로젝트에서 **로직은 그대로 두고 코드의 위
 5. 상수 / 타입 / 에셋
    내부 순서:
    a. 상수 (@/constants/*, @/features/*/constants)
-   b. 타입 (@/types/*, @/features/*/types, import type)
+   b. 타입 (@/types/*, @/features/*/types, 프로젝트 모듈의 `import type`)
    c. SVG·이미지 등 에셋 (@/assets/*)
 ```
 
 ### 주의사항
 
-- `import type`은 그룹 5-b에 배치 (해당 그룹 내 일반 import 뒤)
-- 에셋은 항상 마지막
+- `import type`은 그룹 5-b에 배치 (해당 그룹 내 일반 import 뒤). 외부 패키지의 타입 import(`import type { FC } from 'react'`)는 그룹 1의 해당 패키지 옆에 둔다
+- **부수효과 import**(`import './styles.css'`, `import 'reflect-metadata'`, 폴리필)는 주변 import에 대한 상대 위치를 그대로 유지한다. 순서가 CSS 우선순위나 초기화에 영향을 줄 수 있으므로, 그 사이사이의 일반 import 묶음만 정렬한다
+- 에셋은 항상 마지막. 단 `import './styles.css'` 같은 부수효과 import는 이 규칙의 에셋이 아니며 제자리를 유지한다(위의 부수효과 import 항목 참조)
 - 같은 feature 내부의 상대경로 import도 그룹 3의 내부 순서(components → hooks → queries → store)를 따른다
 - **named import 내부 순서는 변경하지 않는다**
 

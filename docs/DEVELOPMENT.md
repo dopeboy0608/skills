@@ -16,7 +16,7 @@ The local test pack is **kept as the maintenance test strategy**: it lets you ru
 ```bash
 rm -rf _sandbox-pack/.claude/skills
 mkdir -p _sandbox-pack/.claude/skills
-cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy _sandbox-pack/.claude/skills/
+cp -R skills/ai-workflow-init skills/ai-workflow-setup skills/feature-strategy skills/feature-analysis _sandbox-pack/.claude/skills/
 # first time only: write _sandbox-pack/README.txt with the steps below, as a reminder
 ```
 
@@ -46,7 +46,7 @@ Frontend is the supported focus; backend and full-stack are best effort and not 
 
 ## Structure validation
 
-CI (`.github/workflows/validate.yml`) checks `plugin.json`, that every listed skill has `SKILL.md` and `SKILL.ko.md` with a matching frontmatter `name` and a `description`, that no skill folder is missing from the manifest, that the marker version in `ai-workflow-init` equals the plugin version, and that `_sandbox-pack` is not tracked, on every pull request; the PR template carries the scenario checklist. To run the same check locally, copy the `run:` step out of that workflow file and run it from the repo root.
+CI (`.github/workflows/validate.yml`) checks `plugin.json`, that every listed skill has `SKILL.md` and `SKILL.ko.md` with a matching frontmatter `name` and a `description` in `SKILL.md` (a `SKILL.ko.md` that has no frontmatter is accepted; if it has one, its `name` must match), that no skill folder is missing from the manifest, that `marketplace.json` has the same version and plugin name and both READMEs list every skill, that the marker version in `ai-workflow-init` equals the plugin version, and that `_sandbox-pack` is not tracked, on every pull request and on pushes to `master`; the scenario checklist lives in this guide and the PR template links to it. To run the same check locally, copy the `run:` step out of that workflow file and run it from the repo root.
 
 ## Version rules
 

@@ -27,7 +27,7 @@ If the strategy is `none`, replace the "Task routing criteria" section as descri
 
 - **TDD target**: pure functions with clear inputs/outputs and no side effects. Write the test first, then implement.
   - Typical cases: functions that convert external API responses into internal models, coordinate/unit conversions; anything whose inputs and expected outputs are fixed and that has no network or DOM dependency.
-- **Not a TDD target**: UI components, side-effect-centered hooks, HTTP interceptors, and other code that depends on external state or environment. Clarify the expected behavior from the request or ticket first, and verify afterwards with integration/component tests when needed.
+- **Not a TDD target**: UI components, side-effect-centered hooks, HTTP interceptors, and other code that depends on external state or environment. Clarify the expected behavior from the request or the work item first, and verify afterwards with integration/component tests when needed.
 
 ## Task routing criteria
 
