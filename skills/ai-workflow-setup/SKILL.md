@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # AI Workflow Setup
 
-Turn the rule documents into a working development environment. Run it after `ai-workflow-init`, or on its own in a project that already has `CLAUDE.md` with the `ai-workflow:` marker. Safe to re-run: existing directories and files are never touched.
+Turn the rule documents into a working development environment. Run it after `ai-workflow-init`, or on its own in a project that already has `CLAUDE.md` with the `ai-workflow:` marker. Safe to re-run: existing directories and files are never overwritten or moved (they change only through the approved edits in step 3b and the strategy hook).
 
 > **Explicit invocation only.** Run only when the user calls `/ai-workflow-setup`.
 >
@@ -68,7 +68,7 @@ Follow `references/quality-tools.md`. **Detect existing tools first** (`biome.js
 Follow `references/ci-workflow.md`: one GitHub Actions file that runs the scripts that exist (lint, typecheck, test, build) on pull requests. Needs a GitHub remote (any tracker); skip if the remote is not GitHub or the project has no scripts yet.
 
 ### 3. Add missing directories (folders only, no installation)
-Say plainly that this step only creates empty folders (each with a `.gitkeep`); it installs nothing and creates no code files.
+Say plainly that this step only creates empty folders (leaf folders get a `.gitkeep`); it installs nothing and creates no code files.
 - Show what already exists (including what the CLI created).
 - Frontend → `references/scaffold/fe-scaffold.md` (ask once which domain folders under `features/` to start with; an empty answer creates no domain folders); backend → `be-scaffold.md`; full-stack → show both and ask which layout goes where (for example `frontend/` and `backend/`, or the repository's existing split).
 - Ask "Add this structure on top?". If yes, create **only the directories that do not exist yet**, each leaf directory with a `.gitkeep` (a parent that already holds one needs none). Never overwrite or move existing files and never create code files. Create the optional domain-only subfolders only when needed, as the reference says. Declining or "another structure already exists" skips the step.

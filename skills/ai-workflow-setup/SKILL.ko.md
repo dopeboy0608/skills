@@ -1,12 +1,12 @@
 ---
 name: ai-workflow-setup
-description: ai-workflow-init으로 초기화한 프로젝트의 개발환경을 설정한다 — 프론트/백엔드/풀스택 판단, 승인 후 스캐폴딩 CLI(Vite, Next.js 등) 실행, 빠진 디렉터리 보충, CLAUDE.md 명령어·기술 스택 동기화, 필요한 도구(gh CLI, dopeboy0608-skills 플러그인) 확인. 재실행해도 안전하고 단독 실행도 가능하다. AI 워크플로우를 처음 도입해보는 사람에게 추천한다. /ai-workflow-setup으로 명시 호출했을 때만 사용한다.
+description: ai-workflow-init으로 초기화한 프로젝트의 개발환경을 설정한다 — 프론트/백엔드/풀스택 판단, 승인 후 스캐폴딩 CLI(Vite, Next.js 등) 실행, 빠진 디렉터리 보충, CLAUDE.md 명령어·기술 스택 동기화, 필요한 도구(gh CLI는 트래커가 GitHub일 때만, dopeboy0608-skills 플러그인) 확인. 재실행해도 안전하고 단독 실행도 가능하다. AI 워크플로우를 처음 도입해보는 사람에게 추천한다. /ai-workflow-setup으로 명시 호출했을 때만 사용한다.
 disable-model-invocation: true
 ---
 
 # AI Workflow Setup
 
-규칙 문서를 실제로 일할 수 있는 개발환경으로 만든다. `ai-workflow-init` 직후에 실행하거나, `ai-workflow:` 마커가 있는 `CLAUDE.md`가 이미 있는 프로젝트에서 단독으로 실행한다. 재실행해도 안전하다(기존 디렉터리/파일은 건드리지 않음).
+규칙 문서를 실제로 일할 수 있는 개발환경으로 만든다. `ai-workflow-init` 직후에 실행하거나, `ai-workflow:` 마커가 있는 `CLAUDE.md`가 이미 있는 프로젝트에서 단독으로 실행한다. 재실행해도 안전하다(기존 디렉터리/파일은 덮어쓰거나 옮기지 않으며, 3b 단계와 전략 훅에서 승인받은 수정만 한다).
 
 > **명시 호출 전용.** 사용자가 `/ai-workflow-setup`을 호출할 때만 실행한다.
 >

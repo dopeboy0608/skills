@@ -22,8 +22,8 @@ Do not implement features outside the current scope without discussing it first.
 ## Rules after writing code
 
 - After writing or changing code, run the formatter/linter and fix issues before committing. If a pre-commit hook (husky + lint-staged, etc.) exists, make sure it runs on the changed files.
-- For **new code** (files/functions/components added in this task), finish by running `/code-organizer` (`dopeboy0608-skills`) to sort imports and the hook/state/effect layout inside components. Then, if it seems worthwhile, ask `/fowler-refactor` (same skill set) for structure improvements and review them; apply code changes only after the user approves. Neither skill changes behavior without a prior proposal, so they are safe on new code.
-- Do **not** auto-apply `/code-organizer` to **existing code**; large diffs collide with collaborators. Do it only when the user explicitly asks. Same for `/fowler-refactor`: use it on existing code only when the user invokes it.
+- (Frontend and full-stack projects only; leave out these two bullets for a backend-only stack, since both skills target React/TypeScript.) For **new code** (files/functions/components added in this task), finish by running `/code-organizer` (`dopeboy0608-skills`) to sort imports and the hook/state/effect layout inside components. Then, if it seems worthwhile, ask `/fowler-refactor` (same skill set) for structure improvements and review them; apply code changes only after the user approves. Neither skill changes behavior without a prior proposal, so they are safe on new code.
+- (Same condition.) Do **not** auto-apply `/code-organizer` to **existing code**; large diffs collide with collaborators. Do it only when the user explicitly asks. Same for `/fowler-refactor`: use it on existing code only when the user invokes it.
 - Leave comments that explain WHY (hidden constraints, non-obvious behavior, trade-offs). Express WHAT through names and do not repeat it in comments. In this project, prefer these comments over a "write no comments" default.
 
 ## Test harness criteria
@@ -55,7 +55,7 @@ When extra libraries (TanStack Query, etc.) seem necessary, do not add them on y
 
 ## Starting work on an issue
 
-Start work on an issue (or a task, when there is no tracker) with the `issue-start` skill (`.claude/skills/issue-start/`), once the work item is defined. It reads the work item and recommends one of two paths; the user always makes the final choice.
+Start work with the `issue-start` skill (`.claude/skills/issue-start/`), once the work item is defined. It reads the work item and recommends one of two paths; the user always makes the final choice.
 
 - **Small task (implement directly)**: create the branch → implement → test/format/lint → (on request) commit/PR. The request or the work item is the spec; do not write a separate spec document.
 - **Large task**: the user runs `/{{STRATEGY_SKILL}}` (explicit-invocation skill); `issue-start` prepares the issue and hands over a paste-ready command. The procedure and artifacts follow that skill.

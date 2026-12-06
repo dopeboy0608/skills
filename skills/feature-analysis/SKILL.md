@@ -30,8 +30,8 @@ Decide each of these by which tools exist — do not ask:
 | Question | How to decide |
 |---|---|
 | Demo fidelity | A design tool for code/tokens is available (e.g. Figma `get_design_context`, `get_variable_defs`) → **Full**: the demo uses the design's real tokens and structure. Otherwise → **Approximate**: the demo is rebuilt from screenshots; mark it "approximate" at the top of the demo tab. |
-| Design images | A design tool that renders frames (e.g. `get_screenshot`) → use it. None → ask the user in Phase 1 for PNG exports of the frames the links point to, and use those (no cropping). |
-| Code access | git available → read refs without checking out (Phase 4). No git but an attached project folder → read the folder as it is. Neither → skip the code pass and write "code not referenced". |
+| Design images | A design tool that renders frames (e.g. `get_screenshot`) → use it. None → ask the user in Phase 1 for PNG exports of the frames the links point to, and use those as given (the renders you take yourself may be cropped, user PNGs are not). |
+| Code access | git available → read refs without checking out (Phase 4). No git but an attached project folder → read the folder as it is. Neither → offer to attach the project folder in Phase 1; if declined, skip the code pass and write "code not referenced". |
 
 If the host has an Artifact tool, ask before publishing (Phase 1, item 5): the page holds excerpts and screenshots of internal documents and code paths. Say that it starts private to the user, and publish only after they agree (a re-run on an artifact they already approved needs no new question). If they decline, or there is no Artifact tool, write a single self-contained HTML file and give the user its path.
 
@@ -101,7 +101,7 @@ Every review section is always present. If a section has nothing, write "No issu
 
 ## Phase 6. Re-runs
 
-One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, find it there (or ask the user for the link) and update the same artifact in place and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host. When you publish, also tell the user the id or path in chat, so they can hand it back on a re-run.
+One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, locate that artifact (the id or path the user hands back, the host's artifact list, or ask for the link), update it in place, and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host. When you publish, also tell the user the id or path in chat, so they can hand it back on a re-run.
 
 **Applying answers** (the usual re-run: the user brings answers from the review, a planner, or BE):
 
