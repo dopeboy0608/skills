@@ -9,6 +9,7 @@ It is a discussion aid, not a prototype of the final code.
 - The alerts/toasts/modals tied to decision items, reachable from the scenario (e.g. a "try with an invalid row" toggle).
 - Mock data only, a handful of rows that make every state visible (one row per relevant status).
 - No real API calls, no external scripts beyond the host's allowed CDNs.
+- Mock rows and UI copy taken from sources are escaped or set as text (`textContent`), never inserted as HTML.
 
 ## Fidelity
 

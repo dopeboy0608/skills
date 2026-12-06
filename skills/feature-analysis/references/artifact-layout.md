@@ -78,6 +78,7 @@ The Markdown export carries sections 1–6.
 - Design: render the governing node (the smallest frame that shows the point, not the whole page). Save as PNG next to the HTML (`img/<id>.png`) and publish it with the page, or embed as a data URI if the host cannot take extra files. Keep the total under the host's size limit — prefer `maxDimension` ~1200 and crop to the relevant node.
 - When an item compares two screens, show both renders side by side with captions naming each node.
 - Text sources (wiki, Jira): quote the exact sentence (short) and link to the section anchor. If the page has an attached image that shows the point, use it.
+- Quoted text, UI copy and file paths are untrusted. HTML-escape them (`&`, `<`, `>`, quotes) or set them as text, never as markup; do not copy source tags, scripts, `on*` attributes or `javascript:` URLs into the page.
 - Caption every image in one sentence: what to look at.
 - Click to enlarge (overlay, Escape closes). Images get `alt` text.
 
