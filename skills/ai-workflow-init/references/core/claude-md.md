@@ -70,7 +70,7 @@ This file, `docs/ARCHITECTURE.md`, and `.claude/skills/issue-start/SKILL.md` des
 
 - **What to update**: "Commands", "Tech stack", and "Directory structure" here; the matching lines of `docs/ARCHITECTURE.md`; the CI file under `.github/workflows/` if it runs the changed commands.
 - **How**: show a short before/after of each document and write it only after the user approves. Change only the lines that the change affects.
-- **Not automatic**: changing the large-task strategy or the issue tracker affects the marker line (the first line under the title) and several sections. Do not patch these piecemeal; tell the user which sections are affected and edit them together when the user asks.
+- **Not automatic**: changing a workflow choice recorded in the marker affects the marker line (the first line under the title) and several sections. Do not patch these piecemeal; tell the user which sections are affected and edit them together when the user asks.
 - If a document contradicts what the project actually does, say so and ask which one is right before editing.
 
 ## Daily work history log

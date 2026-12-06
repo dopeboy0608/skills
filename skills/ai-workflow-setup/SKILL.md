@@ -1,6 +1,6 @@
 ---
 name: ai-workflow-setup
-description: Set up the development environment for a project initialized with ai-workflow-init — detects frontend/backend/full-stack, runs the project scaffolding CLI (e.g. Vite, Next.js) after approval, adds missing directories, syncs CLAUDE.md commands and tech stack, and checks required tools (gh CLI, dopeboy0608-skills plugin). Safe to re-run and can run standalone. Recommended for first-time adopters of an AI workflow. Use only when invoked explicitly via /ai-workflow-setup.
+description: Set up the development environment for a project initialized with ai-workflow-init — detects frontend/backend/full-stack, runs the project scaffolding CLI (e.g. Vite, Next.js) after approval, adds missing directories, syncs CLAUDE.md commands and tech stack, and checks required tools (gh CLI when the tracker is GitHub, dopeboy0608-skills plugin). Safe to re-run and can run standalone. Recommended for first-time adopters of an AI workflow. Use only when invoked explicitly via /ai-workflow-setup.
 disable-model-invocation: true
 ---
 
@@ -95,4 +95,4 @@ Short summary: stack judged, CLI run/skipped, directories added/skipped, depende
 
 - Run anything without approval, install plugins or tools on the user's behalf, or overwrite existing files.
 - Commit, push, or open PRs.
-- Change the strategy or tracker (re-run `/ai-workflow-init` after discussing it with the user).
+- Change the strategy or tracker (that is done by editing the affected `CLAUDE.md` sections together, as its "Not automatic" rule describes, on the user's request).

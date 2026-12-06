@@ -29,5 +29,5 @@ Write this block into CLAUDE.md, translated, in the place of the issue managemen
 - **Branch convention**: `type/KEY-description`, with type one of `feature/`, `bug/`, `chore/`, `docs/`. Recognize the ticket key from the branch name; ask if it cannot be recognized.
 - **Ticket links**: follow the team's convention for linking commits and PRs to tickets; do not invent closing keywords.
 - **Branch deletion**: never delete branches (local/remote) automatically. Delete only on the user's explicit request.
-- Commands, labels, and workflows specific to <name> are not defined here; follow the tool's own documentation.
+- Commands and workflows specific to <name> are not defined here; follow the tool's own documentation.
 ---END---

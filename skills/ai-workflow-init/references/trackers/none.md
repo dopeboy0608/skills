@@ -8,7 +8,7 @@ No issue tracker. Work items are plain requests; large tasks are tracked in the 
 - `{{TRIGGER_PHRASES}}` → "'start this task', 'pick up the task'".
 - `{{PREP_PHRASE}}` → "the branch".
 - `{{ARG_NOUN}}` → "a short task description". `{{ARG_HINT}}` → "task description (e.g. add todo filter)".
-- `{{ITEM_INPUT}}` → "**Task**: use `$ARGUMENTS`; if empty, ask the user what the task is and, only when a large-task workflow is selected and the task is large, for a short slug."
+- `{{ITEM_INPUT}}` → "**Task**: use `$ARGUMENTS`; if empty, ask the user what the task is."
 - `{{ISSUE_LOOKUP}}` → "there is no tracker to read. Summarize the request in a title and 2–5 lines of requirements, show it to the user, and use that summary as the task from here on."
 - `{{TRACKER_SECTION_NAME}}` → "Work tracking".
 - `{{LABEL_STEP}}` → removed (no label step).

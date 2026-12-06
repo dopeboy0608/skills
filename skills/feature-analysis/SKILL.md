@@ -100,7 +100,7 @@ Every review section is always present. If a section has nothing, write "No issu
 
 ## Phase 6. Re-runs
 
-One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, find it there (or ask the user for the link) and update the same artifact in place. Also tell the user the id or path in chat when you publish, so they can hand it back on a re-run and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host.
+One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, find it there (or ask the user for the link) and update the same artifact in place and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host. When you publish, also tell the user the id or path in chat, so they can hand it back on a re-run.
 
 **Applying answers** (the usual re-run: the user brings answers from the review, a planner, or BE):
 
