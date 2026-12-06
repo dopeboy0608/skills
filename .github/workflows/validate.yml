@@ -46,7 +46,7 @@ jobs:
           # skills on disk but not listed
           skills_dir = os.path.join(root, "skills")
           for n in sorted(os.listdir(skills_dir)):
-              if os.path.isdir(os.path.join(skills_dir, n)) and f"./skills/{n}" not in listed:
+              if os.path.isdir(os.path.join(skills_dir, n)) and f"./skills/{n}" not in [x.rstrip("/") for x in listed]:
                   err(f"skills/{n} exists but is not listed in plugin.json")
 
           # the marker version written by ai-workflow-init must equal the plugin version

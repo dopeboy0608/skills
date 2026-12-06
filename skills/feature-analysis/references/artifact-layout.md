@@ -92,7 +92,7 @@ Two levels, always in this order:
 - Nothing above the tabs may look or act like a filter, and no control may jump the reader into another tab except a card's own cross-link (e.g. "→ demo step", an ID badge).
 - Chips per tab:
   - Planning review: All + group (Decisions, Source conflicts, Design consistency, UI flow, Existing policy, Needs confirmation) + status (Open / Decided, on re-runs) + who answers (Planning, Design, BE, FE).
-  - Developer: All + section (Requirement tables 1–5, Counterpart questions, Existing policy conflicts, Impact·screens·edge cases) + status (Open / Decided, on re-runs; applies to cards).
+  - Developer: All + section (Requirement sections 1–5, Counterpart questions, Existing policy conflicts, Impact·screens·edge cases) + status (Open / Decided, on re-runs; applies to cards).
   - Scenario demo: no chip row — the scenario switcher plays that role.
 - Chips are multi-select toggles (`aria-pressed`). "All" is on by default; turning any chip on turns "All" off; turning the last chip off turns "All" back on. Chips of one kind OR together; different kinds narrow each other.
 - Filtering hides whole sections and cards — it never scrolls. Each chip shows its count, and a section with zero visible cards hides its heading too.

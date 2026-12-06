@@ -39,7 +39,7 @@ Creates: package.json, rsbuild config, src/ entry files
 Always show: step title, one-sentence purpose, the choices (or the single proposed action), the exact command, what will be created or changed, and a closing one-line question. Mark the recommended choice with `← recommended`. Keep each prompt under ~12 lines.
 
 ### 0. Read the project's choices
-Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… strategy=… tracker=… stack=… lang=… -->` gives the strategy, tracker, stack, and document language. If the file or marker is missing, tell the user to run `/ai-workflow-init` first (or ask for the three values and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in step 3b.
+Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… strategy=… tracker=… stack=… lang=… -->` gives the strategy, tracker, stack, and document language. If the file or marker is missing, tell the user to run `/ai-workflow-init` first (or ask for the three values and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in step 3b and where a strategy hook in step 4 says to.
 
 ### 1. Judge the stack
 Use `stack=` from the marker; if absent or unclear, ask "frontend, backend, or full-stack?".
@@ -52,8 +52,8 @@ This step **installs a development environment**: a generator CLI creates the ma
   2. Rsbuild with **pnpm**: `pnpm create rsbuild@latest`
   3. Next.js: `npx create-next-app@latest`
   
-  For a backend, offer the framework's own generator (for example `nest new`) or skip. Prefer the package manager already named in `CLAUDE.md`; check that `pnpm` exists (`command -v pnpm`) before offering option 2 and say how to install it if missing, without installing it.
-- After the user picks one, show the exact command, what it will create, and ask "Run it now?". Run it only after a yes.
+  For a backend, if the framework is not decided, ask once which one (or skip) and do not guess a generator command; otherwise offer the framework's own generator (for example `nest new`) or skip. Prefer the package manager already named in `CLAUDE.md`; check that `pnpm` exists (`command -v pnpm`) before offering option 2 and say how to install it if missing, without installing it.
+- The prompt shows the recommended option's exact command. If the user picks another option, show that command and what it will create and ask "Run it now?" again. Run a generator only after a yes.
 - **Merging a temp-directory result** (when the target is not empty): copy only files that do not exist yet. Never overwrite. Special cases: `.gitignore` is merged by **adding the generator's missing lines** to the existing file (show the added lines first); an existing `README.md` or `AGENTS.md` is kept and the generator's version is only mentioned. Leave the generator's sample code (`src/App.tsx`, entry files, styles) untouched and do not move it into the directory layout; just tell the user it exists. A user who declines, or a stack with no CLI, simply skips this step.
 - Create directories **only after** this step; creating them first conflicts with what the CLI generates. If the CLI refuses a non-empty directory (because of `CLAUDE.md`, `docs/`, `.claude/`), propose a temp directory and moving the result in, or let the user decide; never delete the existing files.
 
@@ -70,8 +70,8 @@ Follow `references/ci-workflow.md`: one GitHub Actions file that runs the script
 ### 3. Add missing directories (folders only, no installation)
 Say plainly that this step only creates empty folders (each with a `.gitkeep`); it installs nothing and creates no code files.
 - Show what already exists (including what the CLI created).
-- Frontend → `references/scaffold/fe-scaffold.md` (ask once which domain folders under `features/` to start with; an empty answer creates only `features/` itself); backend → `be-scaffold.md`; full-stack → show both and ask which layout goes where (for example `frontend/` and `backend/`, or the repository's existing split).
-- Ask "Add this structure on top?". If yes, create **only the directories that do not exist yet**, each with a `.gitkeep`. Never overwrite or move existing files and never create code files. Create the optional domain-only subfolders only when needed, as the reference says. Declining or "another structure already exists" skips the step.
+- Frontend → `references/scaffold/fe-scaffold.md` (ask once which domain folders under `features/` to start with; an empty answer creates no domain folders); backend → `be-scaffold.md`; full-stack → show both and ask which layout goes where (for example `frontend/` and `backend/`, or the repository's existing split).
+- Ask "Add this structure on top?". If yes, create **only the directories that do not exist yet**, each leaf directory with a `.gitkeep` (a parent that already holds one needs none). Never overwrite or move existing files and never create code files. Create the optional domain-only subfolders only when needed, as the reference says. Declining or "another structure already exists" skips the step.
 
 ### 3b. Sync the documents with what now exists
 `ai-workflow-init` may have left "not decided yet" sentences. After steps 2–3, show the user a short before/after for these and write them only after approval; change nothing else in the documents:
@@ -89,7 +89,7 @@ Say plainly that this step only creates empty folders (each with a `.gitkeep`); 
 - An interview-style plugin such as `grill-me` is optional; mention it in one line, never required.
 
 ### 5. Report
-Short summary: stack judged, CLI run/skipped, directories added/skipped, dependency status, and whether the selected strategy's requirement is met (say plainly if the large-task path will not work yet and why), and the next action (for example: "Start work with `/issue-start <issue number>`"). Mention only the selected strategy.
+Short summary: stack judged, CLI run/skipped, directories added/skipped, dependency status, and whether the selected strategy's requirement is met (say plainly if the large-task path will not work yet and why), and the next action (for example: "Start work with `/issue-start` and the issue number, ticket key or task description, depending on the tracker"). Mention only the selected strategy.
 
 ## What this skill does not do
 

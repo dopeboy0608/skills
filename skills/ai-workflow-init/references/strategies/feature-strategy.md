@@ -39,7 +39,7 @@ The six bullets exactly as written above (Feature document through Draft PR).
 ### tracker = none
 
 - **Feature document**: `docs/feature/<slug>/<slug>.md` (story doc) plus `docs/feature/<slug>/sub-tasks/NN. <title>.md` (one file per sub-task; in file names, replace `>` with `-`) are the **single source of truth**: the story requirements, the roadmap, each sub-task body, the decision log, and the progress log all live there. The skill's "no tracker" mode applies.
-- **Sub-tasks**: identified by roadmap numbers `01`, `02`, … (the files under `sub-tasks/`). Never create issues; do not run `gh issue` commands.
+- **Sub-tasks**: identified by roadmap numbers `01`, `02`, … (the files under `sub-tasks/`). Sub-tasks stay local files; never create tracker items.
 - **Branch**: one branch per **story**, named `type/slug` (for example `feature/todo-filter`). Do not create a branch per sub-task.
 - **Commits**: put the **roadmap number** (for example `[02]`) in every sub-task commit message.
 - **PR**: after the first sub-task commit, ask before opening a Draft PR (it is visible to others). Do not write closing keywords.
@@ -47,7 +47,7 @@ The six bullets exactly as written above (Feature document through Draft PR).
 ### tracker = custom
 
 - **Feature document**: story doc `docs/feature/<ticket key>-<slug>/<ticket key>-<slug>.md` plus one file per sub-task under `sub-tasks/NN. <title>.md`. It holds the roadmap, decision log, findings, and progress log.
-- **Sub-tasks**: written as local files first. After that, ask **every time** whether to create them in the tracker with its own tools, as the skill's "Jira and other trackers" mapping describes; the default is no. If created, the sub-task key is whatever the tracker returns; otherwise use the roadmap numbers.
+- **Sub-tasks**: written as local files first. After that, ask **every time** whether to create them in the tracker with its own tools, as the skill's mapping for other trackers describes; the default is no. If created, the sub-task key is whatever the tracker returns; otherwise use the roadmap numbers.
 - **Ticket creation approval**: never create or edit tickets without the user's explicit approval each time. Approving the roadmap is **not** that approval; the skill asks separately after the local docs are written.
 - **Branch**: one branch per **story**, named `type/KEY-description`. Do not create a branch per sub-task.
 - **Commits**: when work on a story starts, ask which commit key rule to use and record the answer: `[KEY][sub] message` (the ticket key, then the sub-task's tracker key if it was created, otherwise the roadmap number) or `[KEY] message`. Never put `#` in the key. A commit that belongs to no single sub-task uses `[KEY] message`.

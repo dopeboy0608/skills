@@ -12,7 +12,8 @@ Not offered for a frontend-only stack (see `presets.md`). The user does not want
 
 | File | Change |
 |---|---|
-| `core/claude-md.md` | Drop the **Large task** bullet and the `{{STRATEGY_RULES}}` block. Reword the intro to "it reads the issue, prepares the branch, and starts implementation; the user always makes the final choice" and drop the sentence about two paths and recommendation criteria. Also drop the parenthetical "(except where the strategy rules below say otherwise)" from the last paragraph of "Starting work on an issue". |
+| `core/claude-md.md` | Drop the **Large task** bullet and the `{{STRATEGY_RULES}}` block. In "Starting work on an issue": reword the intro to "it reads the work item, prepares the branch, and starts implementation; the user always makes the final choice"; keep a single bullet "**Implement directly**: create the branch → implement → test/format/lint → (on request) commit/PR. The request or the work item is the spec; do not write a separate spec document."; replace the last paragraph by "Work follows the tracker and branch conventions above, and commit/PR only when the user explicitly asks." (no sentence about two paths, recommendation criteria, or strategy rules). |
+| `trackers/github.md` (`{{ISSUE_LOOKUP}}`) | Drop the sentence "With a large-task strategy, pass these to the strategy skill …". |
 | `core/architecture.md` | Replace "Task routing criteria" with one paragraph: all issues are implemented directly; if an issue looks too big or ambiguous, tell the user and suggest splitting it into smaller issues before starting. Remove the two Large/Small bullets and the "mixes both signals" line. |
 | `project-skills/issue-start.md` | Use the "Variant: no strategy" body in that file. |
 | `trackers/github.md` | `{{STRATEGY_TRACKER_NOTES}}` is empty. |

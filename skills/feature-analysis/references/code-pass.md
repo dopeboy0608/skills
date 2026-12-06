@@ -6,8 +6,10 @@
 git remote                                     # the remote that points to the project (usually origin)
 git fetch <remote>                             # refresh remote refs only
 for b in prod main master; do git rev-parse -q --verify "refs/remotes/<remote>/$b" >/dev/null && { echo "$b"; break; }; done   # default = first that exists, in this order
-git for-each-ref --sort=-committerdate --count=5 --format='%(refname:short) %(committerdate:relative)' refs/remotes/<remote>
+git for-each-ref --sort=-committerdate --count=5 --format='%(refname:short) %(committerdate:relative)' refs/remotes/<remote>   # ignore the <remote>/HEAD entry
 ```
+
+If none of `prod`, `main`, `master` exists, use the branch that `git symbolic-ref --short refs/remotes/<remote>/HEAD` names, or ask in the Phase 1 round when that fails too.
 
 If fetch fails (no network, no permission), use the local remote refs and say so in the artifact header.
 
