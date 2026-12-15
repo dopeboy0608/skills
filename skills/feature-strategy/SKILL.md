@@ -10,7 +10,7 @@ Split a large story into sub-tasks small enough that **a human can verify the sc
 
 > **Explicit invocation only.** Don't start this workflow on casual requests like "break this down" or "make a plan". Run it only when the user calls `/feature-strategy`.
 >
-> **Scope.** Frontend only. Tuned for UI-heavy features (screens, modals, design files), and it also covers API-integration work driven by an API spec (DTO, request/response docs) with or without a design file. Backend implementation work is out of scope. Read the UI-specific examples (modal, hook, Figma, `NODE_ENV`) as illustrations for UI work.
+> **Scope.** Frontend-focused. Tuned for UI-heavy features (screens, modals, design files), and it also covers API-integration work driven by an API spec (DTO, request/response docs) with or without a design file. In a full-stack project, backend work in the same story becomes its own sub-tasks (title, FR, in/out, API contract); the UI-specific rules (entry flow, static layout, mocks, design check) apply only to frontend sub-tasks. If a project chose this skill for backend-only work, use the API-spec path (A-1b) and skip the UI-specific rules. Read the UI-specific examples (modal, hook, Figma, `NODE_ENV`) as illustrations for UI work.
 
 ## Where to start
 
@@ -179,7 +179,7 @@ Writing rules:
 - Phase B treats **answered items as settled** and re-asks only unanswered ones.
 - Ready for Phase B when every question that blocks the first two sub-tasks (entry flow, layout; for API-integration work on an existing screen, the types/mapping layer and the first read integration) has an answer. Others can stay as "pending backend" or "waiting for API".
 - When you list the blocking questions, name the sub-task each one blocks. A question that only affects a later sub-task (e.g., delete rules for the delete sub-task, whether `PUT` sends all fields for the edit sub-task) or can be settled by a one-place constant (e.g., a label wording) is not blocking, even if unanswered.
-- If nobody can answer (e.g., there is no backend owner), the human may **explicitly choose** to go on with provisional values instead. Log each one as "confirm with backend". The agent never makes this choice on its own; it only offers it after stating what is unanswered.
+- If nobody can answer (e.g., there is no backend owner), the human may **explicitly choose** to go on with provisional values instead. Log each one as "confirm with backend". The agent never makes this choice on its own; it only offers it after stating what is unanswered. A general instruction such as "pick the recommended option for every question" does not count: list the provisional values and ask once.
 
 ---
 
@@ -193,7 +193,7 @@ Writing rules:
 - Use the Phase A result as the design baseline. Section links arrive at Phase C start.
 
 ### 2. Fact finding (background sub-agent)
-Run this in a background sub-agent; if the environment has no sub-agents, investigate sequentially yourself. Questions that don't depend on the findings (e.g., issue hierarchy, branch/PR strategy) don't need the result; ask them right away instead of waiting. They count as question round 1 (step 4). Investigate:
+Run this in a background sub-agent; if the environment has no sub-agents, investigate sequentially yourself. Questions that don't depend on the findings (e.g., issue hierarchy, branch/PR strategy) don't need the result; ask them right away instead of waiting. They count as question round 1 (step 4). If the repository has no source code yet (a new project), say so: there is nothing to cite, so write "none (no source yet)" under References, and treat the app shell, router and tooling as a prerequisite (run `/ai-workflow-setup` first, or make it roadmap item `00`). Investigate:
 - For each entry point the spec mentions (buttons, menus, columns), whether the spec **treats it as already existing or reused** (e.g., "the existing action column", "reuse the toolbar") and whether the code actually has it. Specs often assume things the code doesn't have. If the entry point is to be **built new**, it's a roadmap item, not a mismatch; note where it will attach.
 - The closest reference implementations: similar "button → modal", "list cell click → modal", data fetch/mutation patterns
 - Validation, alert/confirm/toast utilities; locations of state enums and constants
@@ -265,6 +265,7 @@ Why ③ stays out of the story: it would mix implementation decisions into the s
   - Validation and static UI scope per sub-task
   - How to inject mock data for verification
   - Ambiguous field mappings
+  - New libraries or dependencies (each needs the human's explicit approval, as the project's `CLAUDE.md` requires; a blanket "accept all recommendations" does not cover them)
 
 ### 5. Roadmap rules
 A roadmap shown while question rounds are still open is a provisional draft: don't save or create anything from it until step 6.
@@ -273,13 +274,13 @@ A roadmap shown while question rounds are still open is a provisional draft: don
   - *Addition to an existing screen*: 01 places the new element on the existing screen as a static placeholder (rollback path: remove one render line); 02 is the next item below.
   - *New page*: 01 is the route, page shell, and navigation entry; 02 is the page's main static layout.
 - Next: entry validation → editing & live calculation → secondary behavior (sorting, etc.)
-- **Put API-dependent work later**: save/fetch/delete integration, filters, removing mocks.
+- **Put API-dependent work later**: save/fetch/delete integration, server-side filters, removing mocks. Client-side filters over mock or existing data are not API-dependent; place them with editing and behavior.
 - **API-integration work** (the spec exists; the screen may already exist): if the screen already exists, 01–02 are the types/mapping layer and the first read integration instead of entry flow & layout. Then: read integration (fetch → screen mapping) → mutation integration → error, loading, and empty states → removing mocks and `TODO(API)` markers.
 - Put cascading actions (bulk apply, etc.) and other apps (partner-facing screens, etc.) last.
-- Write full bodies for **the first two only**. Give the rest a title, FR, in/out, and references, and flesh them out right before starting.
+- Write full bodies for **the first two only**. Give the rest a title, FR, depends on, in/out, references, and the `## Commit` line, and flesh them out right before starting.
 
 ### 6. Write the local docs; create tracker sub-tasks only if asked
-- Show the human the roadmap and the drafts of sub-tasks 01–02, and get approval before writing anything.
+- Show the human the roadmap and the drafts of sub-tasks 01–02, and get approval before writing anything. If the human has said not to ask further questions, write the local docs and report what you wrote instead; anything outside the local docs (tracker items, commits, branches) still needs explicit approval.
 - Write the local docs, in the layout from "Feature doc layout": the story doc (roadmap & key mapping, workflow, decision log, findings including ③ items, progress log), and one file per sub-task (full bodies for 01–02, summary-only for the rest).
 - **Then ask whether to create the sub-tasks in the tracker** (e.g., "Create these N sub-tasks as sub-issues of #<story>?"). Ask every time; the default is no. A refusal or no answer means no tracker sub-tasks: carry on with the roadmap numbers (`01`, `02`, …) as keys. The approval of the roadmap in the first bullet does **not** count as this approval.
 - If the human approves, create them under the story (on GitHub Issues, as sub-issues linked to the story issue; summary-only for the rest). A sub-task's key is known only after it is created (e.g., GitHub issue numbers), so afterward replace the key placeholder in each `## Commit` line (in the issue and in the local sub-task file) with the real key, record the keys in the story doc's key mapping, and mention it in your report. Without approval, the `## Commit` line keeps the roadmap number.
@@ -289,7 +290,7 @@ A roadmap shown while question rounds are still open is a provisional draft: don
 - Reuse existing list and response data as much as possible. Create mode can usually be built from that alone.
 - Put temporary types and mock fetch/mutation (returning a `Promise`) where your project structure expects them. Mark swap points with `// TODO(API)`.
 - (UI work) If there's nothing to click on screen, inject mock fields behind a dev-only guard (e.g., `process.env.NODE_ENV === 'development'`) with `// TODO(API) remove`, and note in the roadmap which sub-task removes it.
-- Proceed with a provisional value for unconfirmed field mappings and log them as "confirm with backend".
+- Proceed with a provisional value for unconfirmed field mappings that block no sub-task now, and log them as "confirm with backend". A mapping that blocks sub-task 01–02 follows the A-3 rule.
 
 ### 7b. When the API contract exists
 - Define the types from the spec first, plus a mapping layer between the API model and the UI model. Screens consume only the UI model, so a spec change touches one place.
@@ -313,7 +314,7 @@ A roadmap shown while question rounds are still open is a provisional draft: don
 ## Commit                (commit key per step 9, team convention)
 ```
 - Title format example: `[App][Feature] NN. <entry point> > <content>`. For a single-app project, a simpler `NN. <entry point> > <content>` is enough.
-- Summary-only sub-tasks start with `> Full body to be added before starting / **API required**`.
+- Summary-only sub-tasks start with `> Full body to be added before starting`; append ` / **API required**` only when the sub-task needs the real API (not when it runs on mocks or existing data).
 - If another branch overlaps, list its branch, commits, and files under a **"⚠️ Must read"** section.
 
 **Language table.** Write every heading and fixed marker in the story's language. For a Korean story, use exactly these (this file is the one loaded at run time, so the table lives here):
@@ -328,7 +329,9 @@ A roadmap shown while question rounds are still open is a provisional draft: don
 | Screen layout / Functional requirements | 화면 구성 / 기능 요구사항 |
 | Data & fields / Policies & exceptions / Open questions | 데이터·필드 정의 / 정책·예외 처리 / 확인 필요 사항 |
 | `not stated` | `미기재` |
-| `> Full body to be added before starting / **API required**` | `> 상세 본문은 착수 직전에 보강 예정 / **API 필요**` |
+| `> Full body to be added before starting` / `**API required**` | `> 상세 본문은 착수 직전에 보강 예정` / `**API 필요**` |
+| `## Re-verification` / `not checked` / `n/a — no design` | `## 재검증` / `미대조` / `해당 없음 — 디자인 없음` |
+| `Possible gaps (unverified)` / `confirm with backend` | `참고 (미검증)` / `백엔드 확인` |
 | ⚠️ Must read | ⚠️ 참고 필수 |
 
 ### 9. Branch · commits · PR
@@ -337,7 +340,7 @@ A roadmap shown while question rounds are still open is a provisional draft: don
   - `[story][sub] message`, e.g., `[30][01] feature-strategy: …`
   - `[story] message`, e.g., `[30] feature-strategy: …`
 
-  `story` is the story's issue number or tracker key (`30`, `PROJ-12`). `sub` is the created sub-issue's number or tracker key; if no tracker sub-task was created, the roadmap number (`01`). A commit that belongs to no single sub-task (e.g., a docs-only commit) uses `[story] message` in either style. With no tracker there is no story number: use `[NN] message` (roadmap number) in the first style, and no key in the second.
+  `story` is the story's issue number or tracker key (`30`, `PROJ-12`). `sub` is the created sub-issue's number or tracker key; if no tracker sub-task was created, the roadmap number (`01`). A commit that belongs to no single sub-task (e.g., a docs-only commit) uses `[story] message` in either style. With no tracker there is no story number: use `[NN] message` (roadmap number) in the first style, and no key in the second; a commit that belongs to no single sub-task has no key.
 - **Fix the scope to the feature name** in each commit message. Follow your team's commit convention otherwise.
 - Open a Draft PR/MR after the first sub-task and review commit by commit, so you don't end up with one giant PR.
 

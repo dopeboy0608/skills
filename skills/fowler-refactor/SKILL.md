@@ -16,7 +16,7 @@ Analyzes code for smells using Martin Fowler's *Refactoring* catalog, conducts a
 
 1. **Explicit invocation only**: Does not auto-trigger on casual language like "clean this up". Activates only when the user explicitly calls `/fowler-refactor`.
 2. **Zero Side-Effect / Backward Compatibility**: Public interfaces (function signatures, props, return types) are preserved 100%. No breaking changes to existing callers. Non-breaking structure is non-negotiable.
-3. **Propose before touching**: A refactoring proposal (report) is presented first. Code is modified only after the user approves — or after feedback is incorporated.
+3. **Propose before touching**: A refactoring proposal (report) is presented first. Code is modified only after the user explicitly approves the proposal (revised with their feedback, if any).
 4. **One question at a time (`grill-me`)**: If the scope or intent is unclear, ask one focused question with a recommended answer until the three core axes are resolved.
 
 ---
@@ -80,7 +80,7 @@ Read [references/fowler-patterns.md](./references/fowler-patterns.md) and map th
 ```
 
 ### 4. Compatibility & Side-Effect Guarantee
-- **Public interface preserved**: [yes/no + details]
+- **Public interface preserved**: [yes + details; if a signature changes, the old one is kept as a compatibility wrapper]
 - **Callers impacted**: [none / list]
 - **Safety notes**: [defaults, fallbacks, migration notes if any]
 
@@ -110,6 +110,7 @@ Once approved, apply changes in this order:
 2. **Static verification**
    - Run type-check / lint (the project's own `tsc --noEmit` / `eslint`, or the editor's diagnostics if available) to confirm zero type and reference errors.
    - Confirm existing call sites compile without modification.
+   - If the project has tests for the changed code, run them before and after the change and report both results. If there are none, say that behavior was checked by type-check and review only.
 
 3. **Format & organize**
    - Apply the project's formatter (Prettier / Biome / gofmt / rustfmt — whatever is configured) on modified files.

@@ -2,7 +2,7 @@
 
 The rules in `CLAUDE.md` ("run the formatter/linter after writing code", "run the tests", TDD, API mocking) only work when these tools exist. Offer them right after the dependencies are installed. The choice may already be written in `CLAUDE.md` "Commands" / "Tech stack" from the init interview; if so, install exactly that choice (do not ask which tool again), but still ask for approval of each install command as described below.
 
-Detect before offering: if the project already has a formatter/linter, test runner, or the matching `package.json` script, skip that row entirely and write the existing command into `CLAUDE.md` in step 3b. Never install a second tool of the same kind next to an existing one.
+Detect before offering: if the project already has a formatter/linter, test runner, or the matching `package.json` script, skip that row entirely and write the existing command into `CLAUDE.md` in step 3b. Never install a second tool of the same kind next to an existing one. Exception: when the existing tool came from the generator in step 2 and differs from the choice recorded in `CLAUDE.md`, follow the replace-or-keep question in `SKILL.md` step 2c.
 
 Each tool is a separate yes/no. Show the exact install command, the config file it will add, and the scripts it will add to the manifest. Nothing runs without approval; if the user declines, leave a one-line note in the report that the matching `CLAUDE.md` rule cannot be followed yet.
 

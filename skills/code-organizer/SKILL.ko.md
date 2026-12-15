@@ -29,15 +29,18 @@ React / TypeScript 프로젝트에서 **로직은 그대로 두고 코드의 위
 ### 정렬 순서
 
 ```
-1. 프레임워크 / 외부 라이브러리 (react, axios, dayjs 등 node_modules 패키지)
+1. 프레임워크 / 외부 라이브러리 (react, axios, dayjs 등 node_modules 패키지,
+   단 그룹 2의 라우터·store·데이터 패칭 패키지는 제외)
    (빈 줄)
 2. 앱 전역 인프라: 라우터, 전역 store, API 클라이언트 / 쿼리 훅
-   (예: @tanstack/react-router, @/store/*, @/api/*)
+   (예: react-router-dom, @tanstack/react-router, zustand, @tanstack/react-query,
+   @/store/*, @/api/*)
    내부 순서: 라우터 → 전역 store → API 클라이언트/훅
    (빈 줄)
 3. Feature 모듈 (같은 도메인 또는 다른 도메인의 @/features/*/...)
    내부 순서: components → hooks → queries → store
-   상대경로(../hooks/*, ./components/*)도 이 그룹에 배치
+   components/hooks/queries/store의 상대경로(../hooks/*, ./components/*)도 이 그룹에 배치,
+   상대경로의 상수·타입·에셋은 그룹 5로
    (빈 줄)
 4. 공용 UI 컴포넌트 (예: @/components/*)
    (빈 줄)
@@ -213,6 +216,7 @@ const { isMapReady } = useMapReadyCheck({
 **여러 useEffect/커스텀 effect 훅에서 참조되는** 값·함수를 effect 블록 전체 상단에 배치한다.
 
 - 순서: `useMemo` → `useCallback` → 일반 핸들러 함수
+- effect가 참조하지 않고 렌더/JSX에서만 쓰는 memo·핸들러도 여기에, 공유 항목 뒤에 둔다.
 - 단일 effect에서만 참조되는 경우는 해당 effect 바로 위에 배치 (블록 6 참고)
 
 ```typescript
@@ -236,6 +240,8 @@ DOM 측정·동기 업데이트가 필요한 경우. 브라우저 paint 전 동�
 1. `[]` — mount only (초기화)
 2. 단일 deps — 특정 state 하나에 반응
 3. 복합 deps — 여러 state에 반응
+
+effect는 선언 순서대로 실행·정리된다. 두 effect가 서로 다른 state와 ref만 다룰 때만 순서를 바꾼다. state나 ref를 공유하거나 한쪽이 바꾼 state를 다른 쪽이 읽으면 상대 순서를 유지하고 보고서에 적는다. effect를 가진 1b 커스텀 훅도 같다.
 
 **단일 effect 전용 핸들러/useMemo/useCallback**은 해당 effect 바로 위에 인접 배치한다.
 

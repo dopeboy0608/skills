@@ -29,15 +29,18 @@ Names in this document (`@/store`, `@/features`, `@/components`, …) are **exam
 ### Group order
 
 ```
-1. Framework / external packages (react, axios, dayjs, any node_modules package)
+1. Framework / external packages (react, axios, dayjs, and other node_modules packages
+   except the router, store and data-fetching packages of group 2)
    (blank line)
 2. App-wide infrastructure: router, global store, API client / query hooks
-   (e.g. @tanstack/react-router, @/store/*, @/api/*)
+   (e.g. react-router-dom, @tanstack/react-router, zustand, @tanstack/react-query,
+   @/store/*, @/api/*)
    Inner order: router → global store → API client/hooks
    (blank line)
 3. Feature modules (same or other domain: @/features/*/...)
    Inner order: components → hooks → queries → store
-   Relative imports (../hooks/*, ./components/*) belong here too
+   Relative imports of components/hooks/queries/store (../hooks/*, ./components/*)
+   belong here too; relative constants, types and assets go to group 5
    (blank line)
 4. Shared UI components (e.g. @/components/*)
    (blank line)
@@ -216,6 +219,7 @@ Values and functions **referenced by more than one effect / effect hook** go abo
 
 - Order: `useMemo` → `useCallback` → plain handler functions.
 - If only one effect references it, place it directly above that effect instead (see block 6).
+- Memos and handlers used only by the render/JSX (no effect references them) also go here, after the shared ones.
 
 ```typescript
 const visiblePolygons = useMemo(() => polygons.filter((p) => p.isVisible), [polygons]);
@@ -238,6 +242,8 @@ Same lifecycle order as useEffect (`[]` → single dep → multiple deps).
 1. `[]` — mount only (initialisation)
 2. Single dependency
 3. Multiple dependencies
+
+Effects run and clean up in declaration order. Move an effect past another only when the two touch different state and refs; if they share state or refs, or one sets state the other reads, keep their relative order and mention it in the report. The same applies to custom hooks in 1b that contain effects.
 
 A **handler/useMemo/useCallback used by only one effect** sits directly above that effect.
 
