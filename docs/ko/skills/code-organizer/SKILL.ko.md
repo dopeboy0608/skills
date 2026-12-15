@@ -1,6 +1,6 @@
 # Code Organizer (한국어)
 
-> 📄 [SKILL.md](./SKILL.md)의 한국어 번역본입니다. 사람이 읽기 위한 파일이며 에이전트는 SKILL.md만 읽습니다. 내용이 다르면 SKILL.md가 기준입니다.
+> 📄 [SKILL.md](../../../../plugins/dopeboy0608-skills/skills/code-organizer/SKILL.md)의 한국어 번역본입니다. 사람이 읽기 위한 파일이며 에이전트는 SKILL.md만 읽습니다. 내용이 다르면 SKILL.md가 기준입니다.
 
 React / TypeScript 프로젝트에서 **로직은 그대로 두고 코드의 위치만** 정렬합니다. import 구문을 계층별로 묶고, 컴포넌트·커스텀 훅 내부의 훅/상태/ref/메모/이펙트 선언 순서를 정리합니다.
 "import 순서 정리", "코드 정렬", "훅 순서 정리" 같은 요청이나 `/code-organizer` 호출 시 동작합니다.

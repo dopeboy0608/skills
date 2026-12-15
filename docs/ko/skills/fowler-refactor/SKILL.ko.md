@@ -1,6 +1,6 @@
 # 마틴 파울러 리팩터링 어드바이저 (한국어)
 
-> 📄 [SKILL.md](./SKILL.md)의 한국어 번역본입니다. 사람이 읽기 위한 파일이며 에이전트는 SKILL.md만 읽습니다. 내용이 다르면 SKILL.md가 기준입니다.
+> 📄 [SKILL.md](../../../../plugins/dopeboy0608-skills/skills/fowler-refactor/SKILL.md)의 한국어 번역본입니다. 사람이 읽기 위한 파일이며 에이전트는 SKILL.md만 읽습니다. 내용이 다르면 SKILL.md가 기준입니다.
 
 마틴 파울러의 *Refactoring* 카탈로그로 코드 악취를 분석합니다. `grill-me` 방식의 인터뷰로 요구사항을 파악하고, Before/After 설계가 담긴 구조화된 계획을 제안하며, 사용자의 명시적 승인 후에만 변경을 적용합니다. 기존 호출처에 대한 Breaking Change는 발생하지 않습니다.
 

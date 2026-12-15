@@ -49,14 +49,14 @@ disable-model-invocation: true
 
 1. **역할** — FE / BE / 둘 다.
    개발 탭 관점과 기본 기준 프리셋을 정한다.
-2. **기준 문서 프리셋** — [references/source-authority.md](references/source-authority.md) 참고.
+2. **기준 문서 프리셋** — [references/source-authority.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/source-authority.md) 참고.
    기본값은 FE → "상위기획 + 디자인 구체화", BE → "정책서 단일 기준", 둘 다 → "상위기획 + 디자인 구체화".
    사용자가 준 링크가 각각 어느 소스(정책서 / 디자인)에 해당하는지, **소스별 최종 수정일**(디자인에 변경 로그가 있으면 그 날짜)과 함께 보여 준다.
    정책을 맡을 소스가 다른 소스보다 확실히 오래됐으면(예: 정책서가 '리뷰 완료' 디자인보다 2주 오래됨) 질문에서 그 점을 알리고, "어긋나는 곳은 최신 소스 기준" 선택지를 함께 준다.
-   자세한 규칙은 [references/source-authority.md](references/source-authority.md)에 있다.
+   자세한 규칙은 [references/source-authority.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/source-authority.md)에 있다.
 3. **코드베이스 참조 여부** — 예 / 아니오.
    - 예인데 git을 쓸 수 없으면 프로젝트 폴더 첨부를 요청한다.
-   - 예라면 **기준 ref** — 원격에 있는 `prod`, `main`, `master`를 이 순서로 확인해 처음 있는 것을 기본값으로 하고(자세한 방법은 [references/code-pass.md](references/code-pass.md)), 최근 갱신된 원격 브랜치 3~5개를 대안으로 보여 준다.
+   - 예라면 **기준 ref** — 원격에 있는 `prod`, `main`, `master`를 이 순서로 확인해 처음 있는 것을 기본값으로 하고(자세한 방법은 [references/code-pass.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/code-pass.md)), 최근 갱신된 원격 브랜치 3~5개를 대안으로 보여 준다.
    - **시작점**(선택) — 화면 경로, 파일, 모듈.
      지금 묻고, 비어 있는데 첫 키워드 탐색이 너무 넓으면(Phase 4) 그때 다시 묻는다.
    - **상대 레포**(선택) — 상대편 레포 경로(FE 사용자면 BE, BE 사용자면 FE). API 계약 교차검증에 쓴다. 기준 ref는 같은 규칙을 따르며, 기본 브랜치가 다를 수 있으면 지금 묻는다.
@@ -95,14 +95,14 @@ disable-model-invocation: true
 3. 다른 화면을 메인 화면과 비교한다: 칼럼 구성과 순서, 라벨, 버튼 문구, 메시지 문구, 필드 형식.
    보조 화면의 불일치는 **"이전 화면에서 붙여넣은 것으로 보임"**으로 보고하고, 메인 화면 값을 기본 판정으로 둔다.
    조용히 고치지 않는다.
-4. [references/review-checklist.md](references/review-checklist.md)로 **UI 흐름**을 점검한다.
+4. [references/review-checklist.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/review-checklist.md)로 **UI 흐름**을 점검한다.
    모든 진입점에 나가는 길이 있는지, 화면 간 상태가 맞는지, 같은 동작이 어디서나 같은 결과를 내는지, 앞 단계에서 받지 않은 데이터에 기대는 단계가 없는지 본다.
    새 기능이 기존 기능과 어떻게 맞물리는지도 본다(새 상태의 행에서 기존 버튼, 저장하지 않은 수정, 인라인 변경이 반영되는 시점).
 5. 데모용 토큰(색, 타이포, 간격, 라운드)을 가져온다 — Full 모드만.
 
 ## Phase 4. 코드 패스 (사용자가 예라고 했을 때)
 
-[references/code-pass.md](references/code-pass.md)를 따른다. 요약하면 다음과 같다.
+[references/code-pass.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/code-pass.md)를 따른다. 요약하면 다음과 같다.
 
 - 기준 ref를 **체크아웃하지 않고** 읽는다: `git grep -e <패턴> <ref>`, `git show <ref>:<path>`, `git log <ref>`.
   브랜치를 바꾸거나 작업 트리를 건드리지 않는다.
@@ -119,7 +119,7 @@ disable-model-invocation: true
 
 ## Phase 5. 아티팩트 작성
 
-[references/artifact-layout.md](references/artifact-layout.md)(탭, 카드 형식, 개행 규칙, 스크린샷)와 [references/demo.md](references/demo.md)(시나리오 데모)를 따른다.
+[references/artifact-layout.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/artifact-layout.md)(탭, 카드 형식, 개행 규칙, 스크린샷)와 [references/demo.md](../../../../plugins/dopeboy0608-skills/skills/feature-analysis/references/demo.md)(시나리오 데모)를 따른다.
 
 탭 3개, 이 순서로 만든다.
 

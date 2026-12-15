@@ -13,11 +13,14 @@ jobs:
           python3 -I - "$(pwd)" <<'PY'
           import json, os, re, sys
           root = sys.argv[1]
+          plugin_rel = "plugins/dopeboy0608-skills"
+          plugin = os.path.join(root, plugin_rel)
+          ko_root = os.path.join(root, "docs", "ko", "skills")
           errors = []
 
           def err(m): errors.append(m)
 
-          manifest_path = os.path.join(root, ".claude-plugin", "plugin.json")
+          manifest_path = os.path.join(plugin, ".claude-plugin", "plugin.json")
           try:
               manifest = json.load(open(manifest_path))
           except Exception as e:
@@ -28,11 +31,11 @@ jobs:
 
           listed = manifest.get("skills", [])
           for rel in listed:
-              d = os.path.join(root, rel)
+              d = os.path.join(plugin, rel)
               if not os.path.isdir(d): err(f"plugin.json skills path does not exist: {rel}"); continue
               name = os.path.basename(rel.rstrip("/"))
-              for f in ("SKILL.md", "SKILL.ko.md"):
-                  if not os.path.isfile(os.path.join(d, f)): err(f"{rel}: missing {f}")
+              if not os.path.isfile(os.path.join(d, "SKILL.md")): err(f"{rel}: missing SKILL.md")
+              if not os.path.isfile(os.path.join(ko_root, name, "SKILL.ko.md")): err(f"docs/ko/skills/{name}/SKILL.ko.md is missing")
               p = os.path.join(d, "SKILL.md")
               if os.path.isfile(p):
                   text = open(p, encoding="utf-8").read()
@@ -44,14 +47,14 @@ jobs:
                   if not fm.get("description"): err(f"{rel}/SKILL.md: frontmatter description is missing")
 
           # skills on disk but not listed
-          skills_dir = os.path.join(root, "skills")
+          skills_dir = os.path.join(plugin, "skills")
           for n in sorted(os.listdir(skills_dir)):
               if os.path.isdir(os.path.join(skills_dir, n)) and f"./skills/{n}" not in [x.rstrip("/") for x in listed]:
                   err(f"skills/{n} exists but is not listed in plugin.json")
 
           # the marker version written by ai-workflow-init must equal the plugin version
-          for f in ("SKILL.md", "SKILL.ko.md"):
-              p = os.path.join(root, "skills", "ai-workflow-init", f)
+          for p in (os.path.join(plugin, "skills", "ai-workflow-init", "SKILL.md"), os.path.join(ko_root, "ai-workflow-init", "SKILL.ko.md")):
+              f = os.path.basename(p)
               if os.path.isfile(p):
                   vs = set(re.findall(r"ai-workflow: version=(\d+\.\d+\.\d+)", open(p, encoding="utf-8").read()))
                   if vs and vs != {version}: err(f"ai-workflow-init/{f}: marker version {sorted(vs)} != plugin.json {version}")
@@ -61,6 +64,8 @@ jobs:
               mk = json.load(open(os.path.join(root, ".claude-plugin", "marketplace.json")))
               if [p.get("name") for p in mk.get("plugins", [])] != [manifest.get("name")]:
                   err(f"marketplace.json plugin names {[p.get('name') for p in mk.get('plugins', [])]} != plugin.json name {manifest.get('name')!r}")
+              if [p.get("source") for p in mk.get("plugins", [])] != ["./" + plugin_rel]:
+                  err(f"marketplace.json source must be ./{plugin_rel}")
               if mk.get("metadata", {}).get("version") != version:
                   err(f"marketplace.json version {mk.get('metadata', {}).get('version')!r} != plugin.json {version!r}")
           except Exception as e:
@@ -74,7 +79,7 @@ jobs:
                   nm = os.path.basename(rel.rstrip("/"))
                   if f"skills/{nm}/" not in rt: err(f"{readme}: skill {nm} is not listed")
           for rel in listed:
-              kp = os.path.join(root, rel, "SKILL.ko.md")
+              kp = os.path.join(ko_root, os.path.basename(rel.rstrip("/")), "SKILL.ko.md")
               if os.path.isfile(kp):
                   km = re.match(r"---\n(.*?)\n---\n", open(kp, encoding="utf-8").read(), re.S)
                   if km:
@@ -94,7 +99,14 @@ jobs:
                      ".woff", ".woff2", ".ttf", ".otf", ".eot", ".sh", ".bash", ".zip", ".pdf")
           for f in files:
               if f.lower().endswith(bad_ext): err(f"{f}: images, fonts, scripts and archives are not allowed in the plugin")
-          if '"icon"' in open(os.path.join(root, ".claude-plugin", "plugin.json"), encoding="utf-8").read():
+          # the plugin folder is what the directory review scans: keep it to the manifest and English skills
+          plugin_files = [f for f in files if f.startswith(plugin_rel + "/")]
+          for f in plugin_files:
+              if f.endswith(".ko.md"): err(f"{f}: translations belong in docs/ko/skills, outside the plugin")
+          size = sum(os.path.getsize(os.path.join(root, f)) for f in plugin_files)
+          if size > 280_000: err(f"plugin folder is {size} bytes of text; keep it under 280000 so the directory review can scan it")
+          if os.path.exists(os.path.join(root, ".claude-plugin", "plugin.json")): err(".claude-plugin/plugin.json at the repo root: the manifest lives in the plugin folder")
+          if '"icon"' in open(manifest_path, encoding="utf-8").read():
               err("plugin.json: remove 'icon' (no image files are shipped)")
 
           if errors:

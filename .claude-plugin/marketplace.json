@@ -6,12 +6,12 @@
   },
   "metadata": {
     "description": "Agent skills for AI workflow setup, feature analysis and planning, refactoring and organizing code.",
-    "version": "1.5.3"
+    "version": "1.5.4"
   },
   "plugins": [
     {
       "name": "dopeboy0608-skills",
-      "source": "./",
+      "source": "./plugins/dopeboy0608-skills",
       "description": "Agent skills for pre-analyzing a feature before a planning review (policy docs + Figma → one artifact with review, developer and demo tabs), planning large features in verifiable steps (story → sub-tasks → checkpointed implementation), bootstrapping an AI coding workflow in a blank project (CLAUDE.md rules, issue-start, project scaffolding), refactoring with Martin Fowler's catalog, and organizing React/TypeScript code without changing logic.",
       "category": "engineering",
       "keywords": [
