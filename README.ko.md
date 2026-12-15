@@ -6,14 +6,14 @@
 
 | 스킬 | 설명 |
 | --- | --- |
-| [`feature-analysis`](./docs/ko/skills/feature-analysis/SKILL.ko.md) | **기획 리뷰 전에** 피처를 사전 분석합니다. 정책 문서와 Figma를 읽고 영역별 기준 문서를 정한 뒤, 문서 간·문서 내부의 어긋남과 기존 코드 정책과의 충돌을 목록화해 탭 3개(기획 리뷰, 개발자 노트, 클릭형 시나리오 데모)짜리 아티팩트 하나로 냅니다. FE·BE 모두 사용할 수 있습니다. |
-| [`feature-strategy`](./docs/ko/skills/feature-strategy/SKILL.ko.md) | 기획·디자인이 큰 피처를 "큰 흐름 먼저, 상세는 점진적으로" 구현합니다. 스토리 요구사항 정의 → 하위 작업 로드맵 → 하위 작업별 구현 순서로 진행하며, **커밋 전마다 사람이 확인**합니다. API 계약이 미정이어도 진행할 수 있는 mock 전략을 포함합니다. |
-| [`fowler-refactor`](./docs/ko/skills/fowler-refactor/SKILL.ko.md) | 마틴 파울러의 리팩터링 카탈로그를 적용합니다. 인터뷰 → Before/After 제안 → 승인 후 적용 순서로 진행하며, **기존 호출처에 Breaking Change가 없습니다.** |
-| [`code-organizer`](./docs/ko/skills/code-organizer/SKILL.ko.md) | React/TypeScript 코드의 import와 훅·상태·ref·이펙트 선언을 **로직 변경 없이** 정렬합니다. |
-| [`ai-workflow-init`](./docs/ko/skills/ai-workflow-init/SKILL.ko.md) | 빈 프로젝트 또는 기존 프로젝트에서 8개 질문 인터뷰로 AI 워크플로우 규칙 문서(`CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `issue-start` 스킬)를 생성합니다. 큰 작업 워크플로우(`feature-strategy`, `speckit`, 직접 입력, 없음)와 이슈 트래커(GitHub 이슈, 없음, 기타)를 선택할 수 있습니다. AI 워크플로우를 처음 도입해보는 사람이나 최소한의 내용으로 구성하고 싶은 사람에게 추천하며, 다음으로 `/ai-workflow-setup`을 실행합니다. |
-| [`ai-workflow-setup`](./docs/ko/skills/ai-workflow-setup/SKILL.ko.md) | init 이후 개발환경을 설정합니다: 스캐폴딩 CLI(승인 후), 프론트/백 디렉터리, 포매터·린터·테스트 도구와 CI, 도구 확인(`gh`, 플러그인, 선택한 전략의 CLI). 재실행해도 안전합니다. |
+| [`feature-analysis`](https://github.com/dopeboy0608/skills/wiki/feature-analysis) | **기획 리뷰 전에** 피처를 사전 분석합니다. 정책 문서와 Figma를 읽고 영역별 기준 문서를 정한 뒤, 문서 간·문서 내부의 어긋남과 기존 코드 정책과의 충돌을 목록화해 탭 3개(기획 리뷰, 개발자 노트, 클릭형 시나리오 데모)짜리 아티팩트 하나로 냅니다. FE·BE 모두 사용할 수 있습니다. |
+| [`feature-strategy`](https://github.com/dopeboy0608/skills/wiki/feature-strategy) | 기획·디자인이 큰 피처를 "큰 흐름 먼저, 상세는 점진적으로" 구현합니다. 스토리 요구사항 정의 → 하위 작업 로드맵 → 하위 작업별 구현 순서로 진행하며, **커밋 전마다 사람이 확인**합니다. API 계약이 미정이어도 진행할 수 있는 mock 전략을 포함합니다. |
+| [`fowler-refactor`](https://github.com/dopeboy0608/skills/wiki/fowler-refactor) | 마틴 파울러의 리팩터링 카탈로그를 적용합니다. 인터뷰 → Before/After 제안 → 승인 후 적용 순서로 진행하며, **기존 호출처에 Breaking Change가 없습니다.** |
+| [`code-organizer`](https://github.com/dopeboy0608/skills/wiki/code-organizer) | React/TypeScript 코드의 import와 훅·상태·ref·이펙트 선언을 **로직 변경 없이** 정렬합니다. |
+| [`ai-workflow-init`](https://github.com/dopeboy0608/skills/wiki/ai-workflow-init) | 빈 프로젝트 또는 기존 프로젝트에서 8개 질문 인터뷰로 AI 워크플로우 규칙 문서(`CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `issue-start` 스킬)를 생성합니다. 큰 작업 워크플로우(`feature-strategy`, `speckit`, 직접 입력, 없음)와 이슈 트래커(GitHub 이슈, 없음, 기타)를 선택할 수 있습니다. AI 워크플로우를 처음 도입해보는 사람이나 최소한의 내용으로 구성하고 싶은 사람에게 추천하며, 다음으로 `/ai-workflow-setup`을 실행합니다. |
+| [`ai-workflow-setup`](https://github.com/dopeboy0608/skills/wiki/ai-workflow-setup) | init 이후 개발환경을 설정합니다: 스캐폴딩 CLI(승인 후), 프론트/백 디렉터리, 포매터·린터·테스트 도구와 CI, 도구 확인(`gh`, 플러그인, 선택한 전략의 CLI). 재실행해도 안전합니다. |
 
-플러그인 본체는 `plugins/dopeboy0608-skills/`(매니페스트와 영문 스킬만)입니다. 각 스킬의 한국어 번역본 `SKILL.ko.md`는 플러그인 밖 `docs/ko/skills/`에 있으며 사람이 읽기 위한 것입니다. 에이전트는 `SKILL.md`만 읽습니다.
+각 스킬의 한국어 번역본은 플러그인 밖 [위키](https://github.com/dopeboy0608/skills/wiki/)에 스킬별 페이지(`<스킬 이름>`)로 있으며 사람이 읽기 위한 것입니다. 에이전트는 `SKILL.md`만 읽습니다.
 
 ---
 
@@ -198,7 +198,7 @@ init이 끝나면 요약이 나옵니다: 만든 파일과 건너뛴 파일, 선
 
 모든 제안은 공개 시그니처·props·반환 타입, 기존 호출처, 런타임 동작을 보존합니다.
 
-패턴 카탈로그: [한국어](./docs/ko/skills/fowler-refactor/references/fowler-patterns.ko.md) · [English](./plugins/dopeboy0608-skills/skills/fowler-refactor/references/fowler-patterns.md)
+패턴 카탈로그: [한국어](https://github.com/dopeboy0608/skills/wiki/fowler-refactor-patterns) · [English](./skills/fowler-refactor/references/fowler-patterns.md)
 
 > 기존 `dopeboy0608/fowler-refactor-skill`에서 옮겨오셨나요? 스킬 이름이 `fowler-refactor`로 바뀌어 명령어도 `/fowler-refactor`가 되었습니다. 이전 스킬은 `npx skills@latest remove fowler-refactor-skill`로 제거하세요.
 
