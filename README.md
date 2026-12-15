@@ -121,7 +121,19 @@ Recommended for people **adopting an AI workflow for the first time**, or anyone
 /dopeboy0608-skills:ai-workflow-setup # Claude plugin
 ```
 
-![ai-workflow flow: init, setup, issue-start](./docs/images/ai-workflow-flow.en.png)
+```mermaid
+flowchart LR
+  A["<b>1. /ai-workflow-init</b><br/>8-question interview<br/>preview, then approve<br/>→ CLAUDE.md, docs/ARCHITECTURE.md,<br/>docs/TROUBLE_SHOOTING.md, issue-start"]
+  B["<b>2. /ai-workflow-setup</b><br/>generator CLI → install<br/>→ formatter · linter · tests<br/>→ CI · labels → folders<br/>→ strategy hook"]
+  C["<b>3. /issue-start &lt;issue&gt;</b><br/>reads the work item<br/>and recommends a path"]
+  S["A. Small task<br/>branch → implement → lint/test"]
+  L["B. Large task<br/>paste-ready command for your strategy<br/>(feature-strategy · speckit · your own skill)"]
+  A --> B --> C
+  C --> S
+  C --> L
+```
+
+Every file write and every command needs your approval, and existing files are never overwritten. Tracker: GitHub issues, none, or another tracker. Frontend-optimized; backend and full-stack work with general defaults.
 
 Interactive visual guide (English / 한국어): [open the guide](https://claude.ai/artifact/VqLZoureu5Rr1EnTmx8kc2)
 

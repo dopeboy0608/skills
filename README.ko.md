@@ -121,7 +121,19 @@ npx skills@latest remove --global code-organizer
 /dopeboy0608-skills:ai-workflow-setup # Claude 플러그인
 ```
 
-![ai-workflow 흐름: init, setup, issue-start](./docs/images/ai-workflow-flow.ko.png)
+```mermaid
+flowchart LR
+  A["<b>1. /ai-workflow-init</b><br/>8개 질문 인터뷰<br/>미리보기 후 승인<br/>→ CLAUDE.md, docs/ARCHITECTURE.md,<br/>docs/TROUBLE_SHOOTING.md, issue-start"]
+  B["<b>2. /ai-workflow-setup</b><br/>생성기 CLI → 의존성 설치<br/>→ 포매터 · 린터 · 테스트<br/>→ CI · 라벨 → 폴더<br/>→ 전략 훅"]
+  C["<b>3. /issue-start &lt;이슈&gt;</b><br/>작업 항목을 읽고<br/>경로를 추천"]
+  S["A. 작은 작업<br/>브랜치 → 구현 → 린트/테스트"]
+  L["B. 큰 작업<br/>선택한 전략의 붙여넣기용 명령<br/>(feature-strategy · speckit · 직접 입력 스킬)"]
+  A --> B --> C
+  C --> S
+  C --> L
+```
+
+모든 파일 쓰기와 명령 실행은 승인을 받으며, 기존 파일은 덮어쓰지 않습니다. 트래커: GitHub 이슈, 없음, 기타. 프론트엔드에 최적화돼 있고, 백엔드와 풀스택은 일반적인 기본값으로 동작합니다.
 
 그림으로 보는 가이드(한국어 / English): [가이드 열기](https://claude.ai/artifact/VqLZoureu5Rr1EnTmx8kc2)
 

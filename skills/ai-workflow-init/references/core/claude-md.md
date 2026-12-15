@@ -1,6 +1,6 @@
 # CLAUDE.md template
 
-Source for the generated `CLAUDE.md`. Fill every `{{SLOT}}` from the interview and the selected presets, then translate all prose into the user's language (see the language table in `SKILL.md`). Keep every instruction below the marker line, with one exception: a note in parentheses that names a stack condition ("Frontend and full-stack projects only…", "Same condition.") is addressed to you. Apply it (for a backend-only stack, drop the bullets it covers) and never copy the note itself into the generated file. Remove this header, and drop any section whose slot is empty only if the section says so.
+Source for the generated `CLAUDE.md`. Fill every `{{SLOT}}` from the interview and the selected presets, then translate all prose into the user's language (see the language table in `SKILL.md`). Keep every instruction below the marker line. Some bullets start with a stack condition in parentheses ("Frontend and full-stack projects only…", "Same condition."). Like the `{{SLOT}}` markers, these conditions are template markup: for a backend-only stack leave out the bullets they cover; otherwise keep those bullets without the condition text. Remove this header, and drop any section whose slot is empty only if the section says so.
 
 Slots: `{{PROJECT_PURPOSE}}`, `{{COMMANDS}}`, `{{DIR_STRUCTURE}}`, `{{TECH_STACK}}`, `{{STRATEGY_SKILL}}` (once, in the large-task bullet; absent when the strategy is `none`), `{{TRACKER_RULES}}` (from `trackers/<tracker>.md`; the block of the selected tracker only — GitHub issue management, "Work tracking" for none, or the delegated section for another tracker), `{{STRATEGY_RULES}}` (from `strategies/<strategy>.md`, "Workflow rules" block; absent when the strategy is `none`, see `strategies/none.md` for the other edits), `{{MARKER}}` (the settings marker line), `{{LARGE_TASK_NOTE}}` (only inside the tracker `none` block), `{{TICKET_REF}}` (from the tracker fragment: `#N` for GitHub, the ticket key for another tracker; the line is removed for tracker `none`).
 
@@ -78,7 +78,7 @@ This file, `docs/ARCHITECTURE.md`, and `.claude/skills/issue-start/SKILL.md` des
 Commit history alone does not explain why a change was made, so keep a per-day timeline in `docs/history/YYYY-MM-DD.md`. This directory is git-ignored (internal notes; track it in git instead if the repository is private).
 
 - **Unit**: record once per completed user request (one task), not per commit.
-- **When**: at the end of each task, without asking again (the user approved this behavior when approving this file); mention the new entry in one line.
+- **When**: at the end of each task; mention the new entry in one line.
 - **Format**:
   ```
   ## HH:MM — <title>
@@ -93,7 +93,7 @@ Commit history alone does not explain why a change was made, so keep a per-day t
 Conversations or work that count as problem solving (debugging, root-cause analysis, technical decisions such as why an approach does not work) are recorded cumulatively in `docs/TROUBLE_SHOOTING.md`. Unlike the history log, this file is tracked by git (a public reference for anyone who hits the same problem).
 
 - **Record**: finding a root cause ("why it fails") or choosing between alternatives. Not plain feature work.
-- **When**: at the end of each task, without asking again (the user approved this behavior when approving this file); mention the new entry in one line.
+- **When**: at the end of each task; mention the new entry in one line.
 - **Format**:
   ```
   ## YYYY-MM-DD HH:MM — <problem/topic>
