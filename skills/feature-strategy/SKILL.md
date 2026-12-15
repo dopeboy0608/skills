@@ -265,7 +265,7 @@ Why ③ stays out of the story: it would mix implementation decisions into the s
   - Validation and static UI scope per sub-task
   - How to inject mock data for verification
   - Ambiguous field mappings
-  - New libraries or dependencies (each needs the human's explicit approval, as the project's `CLAUDE.md` requires; a blanket "accept all recommendations" does not cover them)
+  - New libraries or dependencies (each needs the human's explicit approval, as the project's `CLAUDE.md` may require; a blanket "accept all recommendations" does not cover them)
 
 ### 5. Roadmap rules
 A roadmap shown while question rounds are still open is a provisional draft: don't save or create anything from it until step 6.
@@ -290,7 +290,7 @@ A roadmap shown while question rounds are still open is a provisional draft: don
 - Reuse existing list and response data as much as possible. Create mode can usually be built from that alone.
 - Put temporary types and mock fetch/mutation (returning a `Promise`) where your project structure expects them. Mark swap points with `// TODO(API)`.
 - (UI work) If there's nothing to click on screen, inject mock fields behind a dev-only guard (e.g., `process.env.NODE_ENV === 'development'`) with `// TODO(API) remove`, and note in the roadmap which sub-task removes it.
-- Proceed with a provisional value for unconfirmed field mappings that block no sub-task now, and log them as "confirm with backend". A mapping that blocks sub-task 01–02 follows the A-3 rule.
+- Proceed with a provisional value for unconfirmed field mappings that block no sub-task now, and log them as "confirm with backend". A mapping that blocks sub-tasks 01–02 follows the A-3 rule.
 
 ### 7b. When the API contract exists
 - Define the types from the spec first, plus a mapping layer between the API model and the UI model. Screens consume only the UI model, so a spec change touches one place.

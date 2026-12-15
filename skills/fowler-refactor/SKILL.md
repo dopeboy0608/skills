@@ -100,7 +100,7 @@ Read [references/fowler-patterns.md](./references/fowler-patterns.md) and map th
 
 ## Step 4 — Code Application & Verification
 
-Once approved, apply changes in this order:
+Once approved, apply changes in this order. If the project has tests for the code to change, run them once now, before any edit, and keep the result.
 
 1. **Non-breaking code changes**
    - Apply the minimum change required.
@@ -110,7 +110,7 @@ Once approved, apply changes in this order:
 2. **Static verification**
    - Run type-check / lint (the project's own `tsc --noEmit` / `eslint`, or the editor's diagnostics if available) to confirm zero type and reference errors.
    - Confirm existing call sites compile without modification.
-   - If the project has tests for the changed code, run them before and after the change and report both results. If there are none, say that behavior was checked by type-check and review only.
+   - If tests were run before the change, run them again now and report both results. If there are none, say that behavior was checked by type-check and review only.
 
 3. **Format & organize**
    - Apply the project's formatter (Prettier / Biome / gofmt / rustfmt — whatever is configured) on modified files.

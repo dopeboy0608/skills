@@ -42,7 +42,9 @@ Names in this document (`@/store`, `@/features`, `@/components`, …) are **exam
    Relative imports of components/hooks/queries/store (../hooks/*, ./components/*)
    belong here too; relative constants, types and assets go to group 5
    (blank line)
-4. Shared UI components (e.g. @/components/*)
+4. Shared modules outside features
+   Inner order: hooks → utils/lib → UI components
+   (e.g. @/hooks/*, @/utils/*, @/lib/*, @/components/*; relative ../utils/* too)
    (blank line)
 5. Constants / types / assets
    Inner order:
@@ -53,10 +55,10 @@ Names in this document (`@/store`, `@/features`, `@/components`, …) are **exam
 
 ### Notes
 
-- `import type` goes in group 5-b, after any regular imports in that group. A type import from an external package (`import type { FC } from 'react'`) stays with its package in group 1.
+- `import type` goes in group 5-b, after any regular imports in that group. A type import from an external package (`import type { FC } from 'react'`) stays with its package (group 1, or group 2 for the packages listed there).
 - **Side-effect imports** (`import './styles.css'`, `import 'reflect-metadata'`, polyfills) keep their exact position relative to the imports around them: their order can change CSS precedence or initialization. Sort only the runs of normal imports between them.
 - Assets always come last. Side-effect imports such as `import './styles.css'` are not assets for this rule; they stay where they are (see the side-effect imports bullet above).
-- Relative imports within the same feature follow group 3's inner order (components → hooks → queries → store).
+- Relative component/hook/query/store imports within the same feature follow group 3's inner order (components → hooks → queries → store).
 - **Never reorder names inside a named import.**
 
 ### Example
@@ -92,7 +94,7 @@ Inside a component or custom hook, order the **declarations** of hooks, state an
 1b. Providers / Hooks / Queries     — providers, server data, utility hooks
 2.  State (useState, useReducer)    — local state
 3.  Ref (useRef)                    — non-rendering values / DOM references
-4.  Shared derived values & handlers — useMemo → useCallback → plain functions (used by several effects/hooks)
+4.  Shared derived values & handlers — useMemo → useCallback → plain functions (used by several effects/hooks, or by render only)
 5.  useLayoutEffect                 — synchronous DOM measurement/update (runs before useEffect)
 6.  useEffect                       — asynchronous side effects
     └─ a handler/useMemo/useCallback used by only one effect sits directly above that effect
