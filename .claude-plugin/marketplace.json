@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Agent skills for AI workflow setup, feature analysis and planning, refactoring and organizing code.",
-    "version": "1.5.2"
+    "version": "1.5.3"
   },
   "plugins": [
     {

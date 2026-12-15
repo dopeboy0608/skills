@@ -17,7 +17,7 @@ So authority is set **per area**, not per document.
 
 | Preset | A1 | A2 | A3 | A4 | A5 | Fits |
 |---|---|---|---|---|---|---|
-| **Spec + design detail** (FE default) | Spec | Design | Design | Spec | Spec | High-level spec in a wiki, concrete screens in the design file. Where the design is more specific than the spec, the design's detail is the reading |
+| **Spec + design detail** (FE / both default) | Spec | Design | Design | Spec | Spec | High-level spec in a wiki, concrete screens in the design file. Where the design is more specific than the spec, the design's detail is the reading |
 | **Spec only** (BE default) | Spec | Spec | Spec | Spec | Spec | The spec is the contract; the design is a reference |
 | **Custom** | ask | ask | ask | ask | ask | Anything else |
 

@@ -29,17 +29,22 @@ React / TypeScript 프로젝트에서 **로직은 그대로 두고 코드의 위
 ### 정렬 순서
 
 ```
-1. 프레임워크 / 외부 라이브러리 (react, axios, dayjs 등 node_modules 패키지)
+1. 프레임워크 / 외부 라이브러리 (react, axios, dayjs 등 node_modules 패키지,
+   단 그룹 2의 라우터·store·데이터 패칭 패키지는 제외)
    (빈 줄)
 2. 앱 전역 인프라: 라우터, 전역 store, API 클라이언트 / 쿼리 훅
-   (예: @tanstack/react-router, @/store/*, @/api/*)
+   (예: react-router-dom, @tanstack/react-router, zustand, @tanstack/react-query,
+   @/store/*, @/api/*)
    내부 순서: 라우터 → 전역 store → API 클라이언트/훅
    (빈 줄)
 3. Feature 모듈 (같은 도메인 또는 다른 도메인의 @/features/*/...)
    내부 순서: components → hooks → queries → store
-   상대경로(../hooks/*, ./components/*)도 이 그룹에 배치
+   components/hooks/queries/store의 상대경로(../hooks/*, ./components/*)도 이 그룹에 배치,
+   상대경로의 상수·타입·에셋은 그룹 5로
    (빈 줄)
-4. 공용 UI 컴포넌트 (예: @/components/*)
+4. feature 밖의 공용 모듈
+   내부 순서: 훅 → 유틸/lib → UI 컴포넌트
+   (예: @/hooks/*, @/utils/*, @/lib/*, @/components/*; 상대경로 ../utils/*도 포함)
    (빈 줄)
 5. 상수 / 타입 / 에셋
    내부 순서:
@@ -50,10 +55,10 @@ React / TypeScript 프로젝트에서 **로직은 그대로 두고 코드의 위
 
 ### 주의사항
 
-- `import type`은 그룹 5-b에 배치 (해당 그룹 내 일반 import 뒤). 외부 패키지의 타입 import(`import type { FC } from 'react'`)는 그룹 1의 해당 패키지 옆에 둔다
+- `import type`은 그룹 5-b에 배치 (해당 그룹 내 일반 import 뒤). 외부 패키지의 타입 import(`import type { FC } from 'react'`)는 해당 패키지 옆(그룹 1, 또는 그룹 2에 나열된 패키지면 그룹 2)에 둔다
 - **부수효과 import**(`import './styles.css'`, `import 'reflect-metadata'`, 폴리필)는 주변 import에 대한 상대 위치를 그대로 유지한다. 순서가 CSS 우선순위나 초기화에 영향을 줄 수 있으므로, 그 사이사이의 일반 import 묶음만 정렬한다
 - 에셋은 항상 마지막. 단 `import './styles.css'` 같은 부수효과 import는 이 규칙의 에셋이 아니며 제자리를 유지한다(위의 부수효과 import 항목 참조)
-- 같은 feature 내부의 상대경로 import도 그룹 3의 내부 순서(components → hooks → queries → store)를 따른다
+- 같은 feature 내부의 상대경로 컴포넌트/훅/쿼리/스토어 import도 그룹 3의 내부 순서(components → hooks → queries → store)를 따른다
 - **named import 내부 순서는 변경하지 않는다**
 
 ### 예시
@@ -89,7 +94,7 @@ import mapPinIcon from '@/assets/icons/icon-map-pin.svg';
 1b. Providers / Hooks / Queries   — providers, 서버 데이터, 유틸 훅
 2.  State (useState, useReducer)  — 컴포넌트 로컬 상태
 3.  Ref (useRef)                  — 렌더 비트리거 값 / DOM 참조
-4.  공유 파생값·메모 함수·핸들러   — useMemo → useCallback → 일반 함수 (여러 effect/훅에서 참조)
+4.  공유 파생값·메모 함수·핸들러   — useMemo → useCallback → 일반 함수 (여러 effect/훅에서 참조하거나 렌더에서만 사용)
 5.  useLayoutEffect               — DOM 동기 측정/업데이트 (effect보다 먼저 실행)
 6.  useEffect                     — 비동기 부수효과
     └─ 단일 effect 전용 핸들러/useMemo/useCallback은 해당 effect 바로 위 인접
@@ -213,6 +218,7 @@ const { isMapReady } = useMapReadyCheck({
 **여러 useEffect/커스텀 effect 훅에서 참조되는** 값·함수를 effect 블록 전체 상단에 배치한다.
 
 - 순서: `useMemo` → `useCallback` → 일반 핸들러 함수
+- effect가 참조하지 않고 렌더/JSX에서만 쓰는 memo·핸들러도 여기에, 공유 항목 뒤에 둔다.
 - 단일 effect에서만 참조되는 경우는 해당 effect 바로 위에 배치 (블록 6 참고)
 
 ```typescript
@@ -236,6 +242,8 @@ DOM 측정·동기 업데이트가 필요한 경우. 브라우저 paint 전 동�
 1. `[]` — mount only (초기화)
 2. 단일 deps — 특정 state 하나에 반응
 3. 복합 deps — 여러 state에 반응
+
+effect는 선언 순서대로 실행·정리된다. 두 effect가 서로 다른 state와 ref만 다룰 때만 순서를 바꾼다. state나 ref를 공유하거나 한쪽이 바꾼 state를 다른 쪽이 읽으면 상대 순서를 유지하고 보고서에 적는다. effect를 가진 1b 커스텀 훅도 같다.
 
 **단일 effect 전용 핸들러/useMemo/useCallback**은 해당 effect 바로 위에 인접 배치한다.
 

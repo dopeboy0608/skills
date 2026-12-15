@@ -148,5 +148,5 @@ Before proposing a refactoring, verify:
 2. **Zero Side-Effect / Backward Compatibility** — existing callers compile and run without modification; public interfaces (signatures, props, return types) are unchanged.
 3. **Atomicity** — refactoring steps are small enough to apply (and revert) independently.
 4. **Cohesion & Readability** — each module / function has one clear responsibility after the change.
-5. **Type Safety** — TypeScript's type system catches regressions at compile time, not runtime.
+5. **Type Safety** — TypeScript's type system catches type-level regressions at compile time; behavior still needs tests or review.
 6. **Project Conventions** — the refactored code matches the existing style (naming, formatting, patterns).

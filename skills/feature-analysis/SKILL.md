@@ -42,7 +42,7 @@ Give a recommended answer for each.
 
 1. **Role** — FE / BE / both. Sets the developer-tab viewpoint and the default authority preset.
 2. **Source authority preset** — see [references/source-authority.md](references/source-authority.md).
-   Default: FE → "Spec + design detail", BE → "Spec only". Show which of the user's links falls under which source, **with each source's last-modified date** (and the design's change log date when it has one).
+   Default: FE → "Spec + design detail", BE → "Spec only", both → "Spec + design detail". Show which of the user's links falls under which source, **with each source's last-modified date** (and the design's change log date when it has one).
    If the source that would govern policy is clearly older than the other (e.g. spec 2 weeks older than a design marked "reviewed"), say so in the question and offer "newer source governs where they differ" as an option — see [references/source-authority.md](references/source-authority.md).
 3. **Reference the codebase?** — yes / no.
    - If yes and git is not available: ask the user to attach the project folder.
@@ -52,7 +52,7 @@ Give a recommended answer for each.
 4. **Design images** — only when Phase 0 found no tool that renders frames: ask for PNG exports of the frames the links point to.
 5. **Publishing** — only when the host has an Artifact tool: the question described at the end of Phase 0.
 
-Do not start reading until these are answered. Questions that come up later go into the artifact as "needs confirmation". The only mid-run stops are the main-screen question in Phase 3 and, when the keyword sweep is too broad, the starting-point question in Phase 4.
+Before asking, look up only what these questions show: each source's title, kind and last-modified date (and the design's change log date), and the remote branch list. Do not start reading content until these are answered. Questions that come up later go into the artifact as "needs confirmation". The only mid-run stops are the main-screen question in Phase 3 and, when the keyword sweep is too broad, the starting-point question in Phase 4.
 
 ## Phase 2. Read the sources
 
@@ -65,7 +65,7 @@ Do not start reading until these are answered. Questions that come up later go i
 1. List the frames/sections in the given node (metadata first; do not pull full design context for every frame).
    - Metadata of a whole page can run to megabytes. When the tool saves it to a file, extract only the top-level frames and sections (id, name, x, y, size) with a short script and sort them by row (y) then column (x) — that is the flow layout. Do not read the dump.
    - **Layer names are not copy.** Text layers are often named "Body text", "Description", "Sort label". Read every label, column header, message and annotation from screenshots (`get_screenshot`), or from design context of a small node — never from metadata names.
-   - Wide sections (a full grid with annotations, 5000px+): take one screenshot near the original size, then crop the regions you need (`sips -c` on macOS, PIL elsewhere) instead of reading a downscaled image where annotations are unreadable.
+   - Wide sections (a full grid with annotations, 5000px+): take one screenshot near the original size, then crop the regions you need (PIL, or on macOS `sips -c <h> <w> --cropOffset <y> <x> <src> --out <dst>` so the original is kept) instead of reading a downscaled image where annotations are unreadable.
    - Save every screenshot you read as a file; the same files become the artifact's evidence images.
 2. **Pick the main screen** for each flow by these signals, in order:
    frame or section name (feature name, "main", flow start) → start of the prototype flow → most design annotations → "Ready for dev" status → latest edits.
@@ -101,7 +101,7 @@ Every review section is always present. If a section has nothing, write "No issu
 
 ## Phase 6. Re-runs
 
-One feature = one artifact. Record the artifact's id or file path in its header; on a re-run for the same feature, locate that artifact (the id or path the user hands back, the host's artifact list, or ask for the link), update it in place, and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host. When you publish, also tell the user the id or path in chat, so they can hand it back on a re-run.
+One feature = one artifact. Record the artifact's id or file path in its header (on a first publish the id is known only afterwards: publish, then add it to the header in the same run); on a re-run for the same feature, locate that artifact (the id or path the user hands back, the host's artifact list, or ask for the link), update it in place, and rewrite it as a final version — no change log, no "updated" banners. Version history lives in the artifact host. When you publish, also tell the user the id or path in chat, so they can hand it back on a re-run.
 
 **Applying answers** (the usual re-run: the user brings answers from the review, a planner, or BE):
 

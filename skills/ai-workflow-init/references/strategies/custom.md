@@ -21,5 +21,5 @@ Write this block into CLAUDE.md, translated, directly after the "Starting work o
 
 - **Procedure and artifacts**: follow the selected strategy skill for the whole large-task procedure — where its documents live, how sub-tasks are split, and what is checked before a commit. Do not invent locations or steps it does not define, and do not imitate it in this conversation.
 - **Setup**: any installation or configuration that skill needs is the user's responsibility; if the command is not found, tell the user instead of improvising.
-- **Branch, commit, PR**: use the issue and branch conventions above unless the strategy skill states otherwise; commit and open PRs only on the user's explicit request.
+- **Branch, commit, PR**: use the issue and branch conventions above unless the strategy skill states otherwise. If the skill does not create a branch, create one by the convention above before the first change. Commit and open PRs only on the user's explicit request.
 ---END---

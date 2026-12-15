@@ -1,6 +1,6 @@
 # docs/ARCHITECTURE.md template
 
-Fill the slots from the interview, translate into the user's language, and write the content between the markers.
+Fill the slots from the interview, translate into the document language (interview question 1), and write the content between the markers.
 
 Slots: `{{SCOPE}}`, `{{STRUCTURE_OVERVIEW}}`, `{{TECH_STACK}}` (or a pointer to CLAUDE.md), `{{OUT_OF_SCOPE}}`.
 

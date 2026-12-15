@@ -1,6 +1,6 @@
 # docs/TROUBLE_SHOOTING.md template
 
-Translate into the user's language and write the content between the markers.
+Translate into the document language (interview question 1) and write the content between the markers.
 
 ---BEGIN---
 # TROUBLE SHOOTING

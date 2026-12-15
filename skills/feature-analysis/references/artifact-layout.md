@@ -56,7 +56,7 @@ Top: an **Export as Markdown** button that copies sections 1–6 as plain Markdo
 3. **Data & fields** — per screen: field, display/edit per mode, format, source field (if known). API-driven: `API field / type / nullable / UI field / transform / default or enum`; unknown cells say "not stated".
 4. **Policies & exceptions** — validation priority table (rank / condition / message title / body, copy verbatim), cascading rules.
 5. **Open questions** — every open `D`, `C`, `G`, `F`, `P`, `X`, `N` item ID with one line, so the list survives the export.
-6. **Questions for the counterpart team** (`X`) — BE for an FE user, FE for a BE user. Full cards, never one-line rows:
+6. **Questions for the counterpart team** (`X`) — BE for an FE user, FE for a BE user; for a user in both roles, questions for any team the user does not own (or "No counterpart question — user owns both sides"). Full cards, never one-line rows:
    - what the screen needs from the other side, as numbered sub-questions (one answerable question each);
    - how the screen behaves today until it is answered (temporary rule, mock, placeholder field);
    - why it matters (what breaks or stays wrong if the answer differs);

@@ -86,7 +86,7 @@ npx skills@latest remove --global code-organizer
 
 It does **not** auto-trigger. Pass policy-doc and design (Figma) links.
 
-- Asks once up front: role (FE / BE), which source governs each area (spec vs design), and whether to reference the codebase (base branch, starting point).
+- Asks once up front: role (FE / BE / both), which source governs each area (spec vs design), and whether to reference the codebase (base branch, starting point).
 - Lists conflicts between sources and inside the design (columns or copy pasted from an earlier screen), UI-flow problems, and conflicts with existing code policies, each with a screenshot or verbatim quote as evidence.
 - Publishes one artifact with three tabs: **planning review** (for the whole room), **developer** notes (with Markdown export), and a clickable **scenario demo** that uses the design's tokens.
 - It stops at the review: it does not plan or start implementation. The agent finds facts; the meeting decides.

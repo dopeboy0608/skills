@@ -18,7 +18,7 @@ Write this block into CLAUDE.md, translated, directly after the "Starting work o
 ## Large-task workflow: feature-strategy
 
 - **Skill**: `feature-strategy` runs the whole large-task procedure (story requirements → sub-task roadmap → one sub-task at a time with a human check before every commit). The user runs it; `issue-start` hands over a paste-ready command with the issue number, title, and a body summary.
-- **Feature document**: the story doc is `docs/feature/<issue number>-<slug>/<issue number>-<slug>.md` (no `#` in file names). It holds the roadmap, decision log, findings, and progress log. Each sub-task body is its own file `docs/feature/<issue number>-<slug>/sub-tasks/NN. <title>.md` (in file names, replace `>` with `-`). Older single-file docs are still read, not migrated.
+- **Feature document**: the story doc is `docs/feature/<issue number>-<slug>/<issue number>-<slug>.md` (no `#` in file names). It holds the roadmap, decision log, findings, and progress log. Each sub-task body is its own file `docs/feature/<issue number>-<slug>/sub-tasks/NN. <title>.md` (in file names, replace `>` with `-`, and any other character a file name can't hold (`\ / : * ? " < |`) with `-` or a space). Older single-file docs are still read, not migrated.
 - **Sub-tasks**: written as local files first. After that, ask **every time** whether to create them as GitHub **sub-issues** of the story issue (not as a checklist in the story body); the default is no. Without sub-issues, refer to sub-tasks by roadmap numbers (`01`, `02`, …). The feature document is not the task list; it keeps the roadmap, decisions, and progress.
 - **Issue creation approval**: never create issues, sub-issues, or labels, or edit an issue body, without the user's explicit approval each time. Approving the `feature-strategy` roadmap and the drafts of sub-tasks 01–02 is **not** that approval; the skill asks separately after the local docs are written. Do not create labels yourself: show the `gh label create` command for the user to run.
 - **Branch**: one branch per **story**, named `type/story-issue-number-description` (for example `feature/12-description`). Do not create a branch per sub-task.
@@ -38,10 +38,10 @@ The six bullets exactly as written above (Feature document through Draft PR).
 
 ### tracker = none
 
-- **Feature document**: `docs/feature/<slug>/<slug>.md` (story doc) plus `docs/feature/<slug>/sub-tasks/NN. <title>.md` (one file per sub-task; in file names, replace `>` with `-`) are the **single source of truth**: the story requirements, the roadmap, each sub-task body, the decision log, and the progress log all live there. The skill's "no tracker" mode applies.
+- **Feature document**: `docs/feature/<slug>/<slug>.md` (story doc) plus `docs/feature/<slug>/sub-tasks/NN. <title>.md` (one file per sub-task; in file names, replace `>` with `-`, and any other character a file name can't hold (`\ / : * ? " < |`) with `-` or a space) are the **single source of truth**: the story requirements, the roadmap, each sub-task body, the decision log, and the progress log all live there. The skill's "no tracker" mode applies.
 - **Sub-tasks**: identified by roadmap numbers `01`, `02`, … (the files under `sub-tasks/`). Sub-tasks stay local files; never create tracker items.
 - **Branch**: one branch per **story**, named `type/slug` (for example `feature/todo-filter`). Do not create a branch per sub-task.
-- **Commits**: put the **roadmap number** (for example `[02]`) in every sub-task commit message.
+- **Commits**: when work on a story starts, ask which commit key rule to use and record the answer: `[NN] message` with the roadmap number (for example `[02] …`), or no key. A commit that belongs to no single sub-task has no key. Never put `#` in a commit key.
 - **PR**: after the first sub-task commit, ask before opening a Draft PR (it is visible to others). Do not write closing keywords.
 
 ### tracker = custom
