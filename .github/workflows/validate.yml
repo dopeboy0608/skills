@@ -87,6 +87,16 @@ jobs:
               tracked = subprocess.run(["git", "-C", root, "ls-files", "_sandbox-pack"], capture_output=True, text=True).stdout.strip()
               if tracked: err("_sandbox-pack is tracked by git")
 
+          # binary/restricted files: the directory review cannot check images, fonts or scripts
+          import subprocess
+          files = subprocess.run(["git", "-C", root, "ls-files"], capture_output=True, text=True).stdout.splitlines()
+          bad_ext = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".ico", ".bmp", ".avif", ".heic",
+                     ".woff", ".woff2", ".ttf", ".otf", ".eot", ".sh", ".bash", ".zip", ".pdf")
+          for f in files:
+              if f.lower().endswith(bad_ext): err(f"{f}: images, fonts, scripts and archives are not allowed in the plugin")
+          if '"icon"' in open(os.path.join(root, ".claude-plugin", "plugin.json"), encoding="utf-8").read():
+              err("plugin.json: remove 'icon' (no image files are shipped)")
+
           if errors:
               print("FAIL"); [print(" -", e) for e in errors]; sys.exit(1)
           print(f"OK ({len(listed)} skills, version {version})")
