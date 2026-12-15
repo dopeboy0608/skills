@@ -6,14 +6,14 @@ Agent skills for setting up an AI coding workflow, planning features, refactorin
 
 | Skill | What it does |
 | --- | --- |
-| [`feature-analysis`](./plugins/dopeboy0608-skills/skills/feature-analysis/SKILL.md) | Pre-analyzes a feature **before a planning review**: reads policy docs and Figma, decides which source governs each area, lists conflicts between and inside sources, cross-checks existing code policies, and publishes one artifact with three tabs (planning review, developer notes, clickable scenario demo). Works for frontend and backend roles. |
-| [`feature-strategy`](./plugins/dopeboy0608-skills/skills/feature-strategy/SKILL.md) | Plans a large, design-heavy feature as "big flow first, details incrementally": requirements on the story, a sub-task roadmap, then one sub-task at a time with a **human check before every commit**. Includes a mock strategy for when the API contract isn't ready. |
-| [`fowler-refactor`](./plugins/dopeboy0608-skills/skills/fowler-refactor/SKILL.md) | Applies Martin Fowler's refactoring catalog. It interviews you, proposes a Before/After plan, and changes code only after you approve, with **zero breaking changes** to existing callers. |
-| [`code-organizer`](./plugins/dopeboy0608-skills/skills/code-organizer/SKILL.md) | Reorders imports and hook/state/ref/effect declarations in React/TypeScript code **without changing logic**. |
-| [`ai-workflow-init`](./plugins/dopeboy0608-skills/skills/ai-workflow-init/SKILL.md) | Generates AI workflow rule documents (`CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, an `issue-start` skill) in a blank or existing project through an 8-question interview. You choose the large-task workflow (`feature-strategy`, `speckit`, your own skill, or none) and the issue tracker (GitHub issues, none, or another). Recommended for first-time adopters of an AI workflow or anyone who wants a minimal setup. Run `/ai-workflow-setup` next. |
-| [`ai-workflow-setup`](./plugins/dopeboy0608-skills/skills/ai-workflow-setup/SKILL.md) | Sets up the dev environment after init: scaffolding CLI (with approval), frontend/backend directories, formatter/linter/test tools and CI, and tool checks (`gh`, plugin, the chosen strategy's CLI). Safe to re-run. |
+| [`feature-analysis`](./skills/feature-analysis/SKILL.md) | Pre-analyzes a feature **before a planning review**: reads policy docs and Figma, decides which source governs each area, lists conflicts between and inside sources, cross-checks existing code policies, and publishes one artifact with three tabs (planning review, developer notes, clickable scenario demo). Works for frontend and backend roles. |
+| [`feature-strategy`](./skills/feature-strategy/SKILL.md) | Plans a large, design-heavy feature as "big flow first, details incrementally": requirements on the story, a sub-task roadmap, then one sub-task at a time with a **human check before every commit**. Includes a mock strategy for when the API contract isn't ready. |
+| [`fowler-refactor`](./skills/fowler-refactor/SKILL.md) | Applies Martin Fowler's refactoring catalog. It interviews you, proposes a Before/After plan, and changes code only after you approve, with **zero breaking changes** to existing callers. |
+| [`code-organizer`](./skills/code-organizer/SKILL.md) | Reorders imports and hook/state/ref/effect declarations in React/TypeScript code **without changing logic**. |
+| [`ai-workflow-init`](./skills/ai-workflow-init/SKILL.md) | Generates AI workflow rule documents (`CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, an `issue-start` skill) in a blank or existing project through an 8-question interview. You choose the large-task workflow (`feature-strategy`, `speckit`, your own skill, or none) and the issue tracker (GitHub issues, none, or another). Recommended for first-time adopters of an AI workflow or anyone who wants a minimal setup. Run `/ai-workflow-setup` next. |
+| [`ai-workflow-setup`](./skills/ai-workflow-setup/SKILL.md) | Sets up the dev environment after init: scaffolding CLI (with approval), frontend/backend directories, formatter/linter/test tools and CI, and tool checks (`gh`, plugin, the chosen strategy's CLI). Safe to re-run. |
 
-The plugin itself is `plugins/dopeboy0608-skills/` (manifest and English skills only). Korean translations of each skill (`SKILL.ko.md`) live in `docs/ko/skills/`, outside the plugin: they are for humans, and agents only read `SKILL.md`.
+Korean translations of each skill are kept in the [wiki](https://github.com/dopeboy0608/skills/wiki/) as one page per skill (`<skill-name>`), outside the plugin. They are for humans; agents only read `SKILL.md`.
 
 ---
 
@@ -198,7 +198,7 @@ It does **not** auto-trigger. Casual requests like "clean this up" or "refactor 
 
 Every proposal preserves public signatures, props, and return types, all existing call sites, and observable runtime behaviour.
 
-Pattern catalog: [English](./plugins/dopeboy0608-skills/skills/fowler-refactor/references/fowler-patterns.md) · [한국어](./docs/ko/skills/fowler-refactor/references/fowler-patterns.ko.md)
+Pattern catalog: [English](./skills/fowler-refactor/references/fowler-patterns.md) · [한국어](https://github.com/dopeboy0608/skills/wiki/fowler-refactor-patterns)
 
 > Migrating from `dopeboy0608/fowler-refactor-skill`? The skill is now named `fowler-refactor`, so the command is `/fowler-refactor`. Remove the old one with `npx skills@latest remove fowler-refactor-skill`.
 
