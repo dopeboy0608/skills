@@ -24,6 +24,23 @@ The plugin is named `dopeboy0608-skills`. Setup, update and removal steps are in
 - **fowler-refactor**: a short interview, a proposal report, and code changes only after your approval. Public signatures and call sites are preserved.
 - **code-organizer**: code only moves; logic and comments stay as they are.
 
+## Examples
+
+Replace the parts in angle brackets with your own links or names.
+
+- **Before a planning review:** `/dopeboy0608-skills:feature-analysis <policy doc link> <Figma link>` produces one page listing conflicts between the sources, questions for the meeting and a clickable demo.
+- **A large feature:** `/dopeboy0608-skills:feature-strategy <story key or requirements memo>` writes the requirements and a sub-task roadmap, then builds one sub-task at a time and waits for your check before each commit.
+- **A refactoring:** `/dopeboy0608-skills:fowler-refactor` followed by the file and what bothers you. It asks a few questions, proposes a Before/After plan and changes code only after you approve.
+- **Tidying a component:** "Organize the imports and hooks in this component" runs `code-organizer`, which moves code without changing its logic.
+
+## Data and privacy
+
+The plugin consists of Markdown instructions only. It has no hooks, scripts, MCP servers or services of its own, and its author receives no data. The skills read the files and links you give them through the tools your agent already has.
+
+## Support
+
+Report problems or security concerns on the Issues tab of this repository.
+
 ## AI workflow setup
 
 Since 1.6.0 the project setup skills are not part of this plugin. They live as one local skill in the separate repository `ai-workflow-template` by the same author.
