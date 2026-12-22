@@ -2,27 +2,17 @@
 
 ## Base ref
 
-```bash
-git remote                                     # the remote that points to the project (usually origin)
-git fetch <remote>                             # refresh remote refs only
-for b in prod main master; do git rev-parse -q --verify "refs/remotes/<remote>/$b" >/dev/null && { echo "$b"; break; }; done   # default = first that exists, in this order
-git for-each-ref --sort=-committerdate --count=5 --format='%(refname:short) %(committerdate:relative)' refs/remotes/<remote>   # ignore the <remote>/HEAD entry
-```
+1. Find the remote that points to the project (usually `origin`) and fetch it, which refreshes remote refs only.
+2. The default base is the first of `prod`, `main`, `master` that exists on that remote.
+3. Look at the few most recently updated remote branches as well, ignoring the remote's `HEAD` entry.
 
-If none of `prod`, `main`, `master` exists, use the branch that `git symbolic-ref --short refs/remotes/<remote>/HEAD` names, or ask in the Phase 1 round when that fails too.
+If none of `prod`, `main`, `master` exists, use the remote's default branch, or ask in the Phase 1 round when that cannot be read either.
 
-If fetch fails (no network, no permission), use the local remote refs and say so in the artifact header.
+If the fetch fails (no network, no permission), use the local remote refs and say so in the artifact header.
 
 ## Read without checkout
 
-```bash
-git grep -n -I -e '<keyword>' <ref> -- '<path glob>'
-git show <ref>:<path>
-git ls-tree -r --name-only <ref> -- <dir>
-git log --oneline -n 20 <ref> -- <path>
-```
-
-Never `git checkout`, `git switch`, `git stash`, or write to the working tree.
+Search, list and read files straight from the chosen ref, and read its recent history for the paths you care about. Never check out, switch branches, stash, or write to the working tree.
 With no git (an attached folder), read the folder as it is and write "code as attached, branch unknown" in the header.
 
 ## Scope control
