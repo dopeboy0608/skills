@@ -2,7 +2,7 @@
 
 > 🇰🇷 [한국어 README](./README.ko.md)
 
-Agent skills for setting up an AI coding workflow, planning features, refactoring and organizing code. They work in **Claude Code**, **OpenCode**, **Cursor**, **Codex**, **Windsurf**, and any agent that supports the [skills.sh](https://skills.sh) format.
+Agent skills for planning features, refactoring and organizing code. They work in **Claude Code**, **OpenCode**, **Cursor**, **Codex**, **Windsurf**, and any agent that supports the [skills.sh](https://skills.sh) format.
 
 | Skill | What it does |
 | --- | --- |
@@ -10,8 +10,6 @@ Agent skills for setting up an AI coding workflow, planning features, refactorin
 | [`feature-strategy`](./skills/feature-strategy/SKILL.md) | Plans a large, design-heavy feature as "big flow first, details incrementally": requirements on the story, a sub-task roadmap, then one sub-task at a time with a **human check before every commit**. Includes a mock strategy for when the API contract isn't ready. |
 | [`fowler-refactor`](./skills/fowler-refactor/SKILL.md) | Applies Martin Fowler's refactoring catalog. It interviews you, proposes a Before/After plan, and changes code only after you approve, with **zero breaking changes** to existing callers. |
 | [`code-organizer`](./skills/code-organizer/SKILL.md) | Reorders imports and hook/state/ref/effect declarations in React/TypeScript code **without changing logic**. |
-| [`ai-workflow-init`](./skills/ai-workflow-init/SKILL.md) | Generates AI workflow rule documents (`CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, an `issue-start` skill) in a blank or existing project through an 8-question interview. You choose the large-task workflow (`feature-strategy`, `speckit`, your own skill, or none) and the issue tracker (GitHub issues, none, or another). Recommended for first-time adopters of an AI workflow or anyone who wants a minimal setup. Run `/ai-workflow-setup` next. |
-| [`ai-workflow-setup`](./skills/ai-workflow-setup/SKILL.md) | Sets up the dev environment after init: scaffolding CLI (with approval), frontend/backend directories, formatter/linter/test tools and CI, and tool checks (`gh`, plugin, the chosen strategy's CLI). Safe to re-run. |
 
 Korean translations of each skill are kept in the [wiki](https://github.com/dopeboy0608/skills/wiki/) as one page per skill (`<skill-name>`), outside the plugin. They are for humans; agents only read `SKILL.md`.
 
@@ -30,7 +28,7 @@ claude plugin install dopeboy0608-skills
 
 Or inside a session: `/plugin marketplace add dopeboy0608/skills`, then `/plugin install dopeboy0608-skills`, then `/reload-plugins`. In one step: `/plugin install dopeboy0608-skills --marketplace dopeboy0608/skills`.
 
-Plugin skills are namespaced: they show up and run as `/dopeboy0608-skills:feature-analysis`, `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor`, `/dopeboy0608-skills:code-organizer`, `/dopeboy0608-skills:ai-workflow-init` and `/dopeboy0608-skills:ai-workflow-setup`.
+Plugin skills are namespaced: they show up and run as `/dopeboy0608-skills:feature-analysis`, `/dopeboy0608-skills:feature-strategy`, `/dopeboy0608-skills:fowler-refactor` and `/dopeboy0608-skills:code-organizer`.
 
 ### Any agent (npx)
 
@@ -50,7 +48,7 @@ npx skills@latest add dopeboy0608/skills --skill fowler-refactor
 npx skills@latest add dopeboy0608/skills --skill code-organizer --agent opencode
 ```
 
-Skills installed this way run as `/feature-analysis`, `/feature-strategy`, `/fowler-refactor`, `/code-organizer`, `/ai-workflow-init` and `/ai-workflow-setup`. In Claude Code, restart the session or run `/reload-skills` after installing.
+Skills installed this way run as `/feature-analysis`, `/feature-strategy`, `/fowler-refactor` and `/code-organizer`. In Claude Code, restart the session or run `/reload-skills` after installing.
 
 ### Update
 
@@ -110,72 +108,9 @@ It does **not** auto-trigger. Call it explicitly with the command above.
 
 ---
 
-## ai-workflow-init / ai-workflow-setup
+## AI workflow setup (moved)
 
-Recommended for people **adopting an AI workflow for the first time**, or anyone who wants a **minimal setup without complicated configuration**. Run them in order in a blank (or existing) project:
-
-```
-/ai-workflow-init                     # npx
-/dopeboy0608-skills:ai-workflow-init  # Claude plugin
-/ai-workflow-setup                    # npx
-/dopeboy0608-skills:ai-workflow-setup # Claude plugin
-```
-
-```mermaid
-flowchart LR
-  A["<b>1. /ai-workflow-init</b><br/>8-question interview<br/>preview, then approve<br/>→ CLAUDE.md, docs/ARCHITECTURE.md,<br/>docs/TROUBLE_SHOOTING.md, issue-start"]
-  B["<b>2. /ai-workflow-setup</b><br/>generator CLI → install<br/>→ formatter · linter · tests<br/>→ CI · labels → folders<br/>→ strategy hook"]
-  C["<b>3. /issue-start &lt;issue&gt;</b><br/>reads the work item<br/>and recommends a path"]
-  S["A. Small task<br/>branch → implement → lint/test"]
-  L["B. Large task<br/>paste-ready command for your strategy<br/>(feature-strategy · speckit · your own skill)"]
-  A --> B --> C
-  C --> S
-  C --> L
-```
-
-Every file write and every command needs your approval, and existing files are never overwritten. Tracker: GitHub issues, none, or another tracker. Frontend-optimized; backend and full-stack work with general defaults.
-
-Interactive visual guide (English / 한국어): [open the guide](https://claude.ai/artifact/VqLZoureu5Rr1EnTmx8kc2)
-
-They do **not** auto-trigger. Neither skill clones or reads any external template; everything is bundled in the skill's `references/`.
-
-1. **`ai-workflow-init`**: an 8-question interview (document language, purpose and scope, tech stack, commands, directories, out of scope, large-task workflow, issue tracker), then a **preview of every file** to be written. Nothing is written until you approve, and existing files are never overwritten. It generates `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md` and an `issue-start` skill, and re-running it only fills in what is missing.
-2. **`ai-workflow-setup`**: detects frontend / backend / full-stack, runs the project scaffolding CLI (for example Vite or Next.js) **after you approve the command**, adds missing directories, sets up the formatter, linter, test runner and CI, syncs `CLAUDE.md` with the real commands and stack, and checks the tools the workflow needs (`gh`, the `dopeboy0608-skills` plugin). Safe to re-run.
-3. **`issue-start`** (generated into your project): reads a GitHub issue, recommends a small task (implement directly) or a large task, and for a large task hands you a ready-to-paste command for the strategy you chose (or skips the large-task path if you chose none).
-
-#### How `issue-start` and the large-task skill fit together
-
-`issue-start` is the **entry point for a new issue, used once**. It does not analyze requirements itself.
-
-1. Run `/issue-start <issue>` when you start a new issue. It reads the issue, recommends a small task (A) or a large task (B), and prepares the label and branch.
-2. **Small task (A):** the work is done inside `issue-start`; you do not need another skill.
-3. **Large task (B):** `issue-start` prints a ready-to-paste command (for example `/feature-strategy Issue #N: ...`). It never starts the strategy skill for you; you run the command.
-4. From then on, **continue with the large-task skill, not `issue-start`**. With `feature-strategy`, requirements analysis is its Phase A, planning is Phase B, and implementation is Phase C. Ask it to "start work on issue #N" (or a sub-task) with `/feature-strategy` and it picks the phase from what the issue already contains.
-5. Avoid calling `issue-start` again for the same story or for its sub-issues. It is not aware of earlier analysis, so it would classify the issue again and may, for a self-contained sub-issue, recommend a small task and skip the per-sub-task checks of Phase C.
-
-Notes:
-- `issue-start` reads the issue body (title, body, labels). It does not open external links such as Figma or Confluence by itself; put the requirements you want considered in the issue body, or give them to the large-task skill, which reads design and spec links.
-- A request like "analyze the requirements of issue #N" is not a mode of `issue-start`: it classifies the issue and asks you to choose A or B. For requirements analysis, run the large-task skill (for example `/feature-strategy`). To prepare for a planning review (conflicts between policy docs and designs, existing code policies), run `/feature-analysis` first.
-
-**Example result** (frontend, `feature-strategy`, GitHub issues, English):
-
-```
-my-app/
-├── CLAUDE.md                      # rules the agent follows (marker: version, strategy, tracker, stack, lang)
-├── docs/
-│   ├── ARCHITECTURE.md            # scope, TDD criteria, task routing criteria
-│   ├── TROUBLE_SHOOTING.md        # problem-solving log
-│   └── history/                   # daily work log (git-ignored)
-├── .claude/skills/issue-start/    # reads an issue, recommends small or large task
-├── .github/workflows/ci.yml       # lint, typecheck, test, build (optional, after setup)
-└── src/                           # empty folders by domain (pages, features, common, api, ...)
-```
-
-Summary shown after init: files created or skipped, what the selected strategy needs installed, and the next command (`/ai-workflow-setup`).
-
-This repository is the source of these skills; no external template repository is used. Contributing or testing locally: see the [development guide](./docs/DEVELOPMENT.md).
-
-This workflow is optimized for frontend projects; backend and full-stack work with more general defaults. Supported in this version: large-task workflow `feature-strategy` (recommended for frontend / full-stack), `speckit` (recommended for backend-only), a skill name you type, or none; issue tracker GitHub issues, none (local documents only), or another tracker you name (delegated). The chosen skill must be installed for the large-task path to work; `ai-workflow-setup` checks it. For `speckit` you install the CLI and run `specify init --here --integration claude` yourself; the skill shows the commands, waits for your confirmation, and continues once it detects the result. Missing GitHub labels are shown as `gh label create` commands for you to run. If speckit is not installed, `issue-start` stops at large tasks (small tasks still work).
+Since 1.6.0 the `ai-workflow-init` and `ai-workflow-setup` skills are no longer part of this plugin. They are now one local skill in [ai-workflow-template](https://github.com/dopeboy0608/ai-workflow-template): create a repository from that template, check it out, and run `/ai-workflow-setup`. Its `issue-start` skill hands large tasks to `feature-strategy` from this plugin.
 
 ---
 
